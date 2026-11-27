@@ -112,6 +112,13 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
   font-family:var(--sans);font-size:7.4pt;color:var(--faint);border-top:.5pt solid var(--line-soft);padding-top:1.6mm}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
 .page.compact{font-size:8.9pt;line-height:1.45}
+table.cmp{font-size:7.4pt}
+table.cmp thead th{padding:1.1mm 1.2mm}
+table.cmp tbody td{padding:.85mm 1.2mm}
+table.cmp td.m{white-space:nowrap}
+tr.mine td{background:#e8f1e0;font-weight:650;border-top:.9pt solid var(--g4);border-bottom:.9pt solid var(--g4)}
+tr.mine td:first-child{box-shadow:inset 2.2pt 0 0 var(--g4)}
+tr.mine td.m{color:var(--g5)}
 .page.compact h2{font-size:14pt;margin-bottom:2mm}
 .page.compact h3{font-size:10pt;margin:3mm 0 1.4mm}
 .page.compact table{font-size:7.7pt}
@@ -187,6 +194,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
         <div><b>02</b>总体成绩</div><div><b>06</b>擅长与不擅长</div>
         <div><b>03</b>逐题分布</div><div><b>07</b>推理性能</div>
         <div><b>04</b>逐族成绩</div><div><b>08</b>运行环境</div>
+        <div><b>09</b>与前沿模型对比</div><div></div>
       </div>
     </div>
 
@@ -197,7 +205,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
     </div>
   </div>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>1 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>1 / 12</span></div>
 </section>
 
 <!-- 2 方法 -->
@@ -252,7 +260,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
 
   <h3>1.5 已知偏差</h3>
   <p class="small">判分模型非官方：使用 OpenCode Go 的 DeepSeek V4.1 Flash，而非官方 Gemini 3.1 Pro；Judge 接口不支持 temperature / seed，判定无法保证确定性；被测模型未显式发送 temperature，采用服务端默认解码参数；严格串行采样，与官方参考 Agent 的并发方式不同；显式发送 reasoning_effort=high（与官方参考 Agent 默认档位一致）；Judge 的 token 用量不可用，恒为 null。</p>
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>2 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>2 / 12</span></div>
 </section>
 
 <!-- 3 总体成绩 -->
@@ -321,7 +329,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
     <b>准确率 83% ≠ 可靠性 33%</b>，这正是 HFE 把 pass<sup>4</sup> 作为主指标的原因。
   </div>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>3 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>3 / 12</span></div>
 </section>
 
 <!-- 4 题目级分布 -->
@@ -346,7 +354,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
   <div class="note"><b>读法提示。</b>0/6 的题不等于“完全不会”——也可能是题目本身存在歧义、标准答案依赖具体的图像解读。
   本报告中所有题目、答案与判定规则均与官方一致；如需逐题复核，可用附带的 <code>draws.csv</code> 定位原始回答。</div>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>4 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>4 / 12</span></div>
 </section>
 
 <!-- 5 逐族成绩 -->
@@ -357,7 +365,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
   <div class="caption"><b>图 3.</b> 每个题族的 family pass<sup>4</sup>（0–100）。颜色越深表示该族四题全部稳定的比例越高。
   只有 5 个族达到满分，17 个族为 0。</div>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>5 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>5 / 12</span></div>
 </section>
 
 <section class="page">
@@ -369,7 +377,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
   <div class="caption"><b>表 6.</b> 28 个题族的完整结果。<code>c</code> 为每题 6 次采样中的正确次数；
   该行的 <code>pass<sup>4</sup></code> 是四题 <code>C(c,4)/15</code> 的乘积。左侧绿条标记满分族。其中 6 个族四题全部 6/6，17 个族为 0。</div>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>6 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>6 / 12</span></div>
 </section>
 
 <!-- 6 能力维度 -->
@@ -399,7 +407,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
   <div class="caption"><b>图 4.</b> 各能力子类的单次正确率 pass@1（按 draw 加权）。
   语用推理与错误前提识别形成明显断层，是本次评测中最值得关注的两个短板。</div>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>7 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>7 / 12</span></div>
 </section>
 
 <!-- 7 擅长与不擅长 -->
@@ -438,7 +446,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
   </table>
   <div class="caption"><b>表 8.</b> 若干 0/6 题目的题干节选。共同点是都需要“跳出字面”或“在图像中做精细定位”。</div>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>8 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>8 / 12</span></div>
 </section>
 
 <!-- 8 性能 -->
@@ -471,7 +479,7 @@ code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2
   <div class="note"><b>不可比提示。</b>本次为严格串行、单并发，且服务端不做请求批处理；
   这些吞吐数字反映的是“单用户串行调用”的场景，不代表并发服务能力。</div>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>9 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>9 / 12</span></div>
 </section>
 
 <!-- 9 环境 -->
@@ -512,7 +520,43 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
     <li>模型权重与推理引擎版本固定，但服务端解码参数未显式指定，跨次复测可能存在小幅漂移。</li>
   </ul>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>10 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>10 / 12</span></div>
+</section>
+
+<!-- 09 前沿对比 -->
+<section class="page compact">
+  <h2><span class="no">09</span>与前沿模型的定位对比</h2>
+
+  <p class="small">下表直接取自 HFE 技术报告 <b>表 4</b>（18 个前沿与快速模型，544 道题 / 136 个题族，官方 judge 为 Gemini 3.1 Pro），
+  并把本次被测模型按同一口径插入，统一按 <b>family pass<sup>4</sup></b> 降序排列。<b>†</b> 行为本次本地复测结果。</p>
+
+  <table class="cmp">
+    <thead><tr>
+      <th class="n">Rank</th><th>Model</th><th>Effort</th>
+      <th class="n">pass@1</th><th class="n">pass@4</th><th class="n">pass<sup>4</sup></th>
+      <th class="n">fam pass@4</th><th class="n">fam pass<sup>4</sup></th><th class="n">Gap</th><th class="n">Thought</th>
+    </tr></thead>
+    <tbody><tr class=""><td class="n">1</td><td class="m">GPT-6.2 Astra</td><td>xhigh</td><td class="n">97.8</td><td class="n">97.9</td><td class="n">97.5</td><td class="n">100.0</td><td class="n"><b>92.4</b></td><td class="n">7.6</td><td class="n">204</td></tr><tr class=""><td class="n">2</td><td class="m">GPT-6.2 Sol</td><td>xhigh</td><td class="n">97.3</td><td class="n">98.4</td><td class="n">95.8</td><td class="n">100.0</td><td class="n"><b>86.9</b></td><td class="n">13.1</td><td class="n">274</td></tr><tr class=""><td class="n">3</td><td class="m">Gemini 4 Neon</td><td>xhigh</td><td class="n">96.8</td><td class="n">97.9</td><td class="n">95.6</td><td class="n">100.0</td><td class="n"><b>85.8</b></td><td class="n">14.2</td><td class="n">9,852</td></tr><tr class=""><td class="n">4</td><td class="m">GPT-6 Astra</td><td>xhigh</td><td class="n">96.8</td><td class="n">98.0</td><td class="n">94.9</td><td class="n">100.0</td><td class="n"><b>83.4</b></td><td class="n">16.6</td><td class="n">382</td></tr><tr class=""><td class="n">5</td><td class="m">Gemini 4 Carbon</td><td>high</td><td class="n">95.6</td><td class="n">97.1</td><td class="n">93.8</td><td class="n">100.0</td><td class="n"><b>80.5</b></td><td class="n">19.5</td><td class="n">6,616</td></tr><tr class=""><td class="n">6</td><td class="m">GPT-6.1 Sol</td><td>xhigh</td><td class="n">96.1</td><td class="n">97.8</td><td class="n">93.7</td><td class="n">100.0</td><td class="n"><b>79.1</b></td><td class="n">20.9</td><td class="n">396</td></tr><tr class=""><td class="n">7</td><td class="m">Gemini 4 Argon</td><td>high</td><td class="n">94.1</td><td class="n">96.4</td><td class="n">91.5</td><td class="n">100.0</td><td class="n"><b>76.6</b></td><td class="n">23.4</td><td class="n">1,838</td></tr><tr class=""><td class="n">8</td><td class="m">GPT-6.1 Terra</td><td>xhigh</td><td class="n">94.7</td><td class="n">96.6</td><td class="n">91.8</td><td class="n">100.0</td><td class="n"><b>76.4</b></td><td class="n">23.6</td><td class="n">622</td></tr><tr class=""><td class="n">9</td><td class="m">Claude Fable 5.2</td><td>max</td><td class="n">93.4</td><td class="n">95.3</td><td class="n">91.5</td><td class="n">100.0</td><td class="n"><b>73.7</b></td><td class="n">26.3</td><td class="n">2,951</td></tr><tr class=""><td class="n">10</td><td class="m">Gemini 4 Hydrogen</td><td>xhigh</td><td class="n">92.5</td><td class="n">95.6</td><td class="n">88.4</td><td class="n">100.0</td><td class="n"><b>68.9</b></td><td class="n">31.1</td><td class="n">13,775</td></tr><tr class=""><td class="n">11</td><td class="m">Claude Sonnet 5.5</td><td>max</td><td class="n">91.7</td><td class="n">94.5</td><td class="n">89.2</td><td class="n">100.0</td><td class="n"><b>67.6</b></td><td class="n">32.4</td><td class="n">6,430</td></tr><tr class=""><td class="n">12</td><td class="m">Claude Opus 5.5</td><td>max</td><td class="n">91.2</td><td class="n">94.2</td><td class="n">87.8</td><td class="n">99.3</td><td class="n"><b>63.0</b></td><td class="n">36.2</td><td class="n">5,162</td></tr><tr class=""><td class="n">13</td><td class="m">Gemini 3.8 Flash</td><td>high</td><td class="n">87.1</td><td class="n">91.6</td><td class="n">81.7</td><td class="n">100.0</td><td class="n"><b>56.8</b></td><td class="n">43.2</td><td class="n">8,150</td></tr><tr class=""><td class="n">14</td><td class="m">Claude Fable 5.1</td><td>max</td><td class="n">85.7</td><td class="n">89.9</td><td class="n">80.7</td><td class="n">100.0</td><td class="n"><b>49.7</b></td><td class="n">50.3</td><td class="n">4,665</td></tr><tr class=""><td class="n">15</td><td class="m">Gemini 3.6 Flash</td><td>high</td><td class="n">83.8</td><td class="n">90.9</td><td class="n">75.8</td><td class="n">100.0</td><td class="n"><b>44.7</b></td><td class="n">55.3</td><td class="n">3,473</td></tr><tr class=""><td class="n">16</td><td class="m">Claude Haiku 5.5</td><td>max</td><td class="n">83.6</td><td class="n">89.4</td><td class="n">76.3</td><td class="n">99.8</td><td class="n"><b>41.6</b></td><td class="n">58.1</td><td class="n">13,351</td></tr><tr class=""><td class="n">17</td><td class="m">GPT-6 Luna</td><td>xhigh</td><td class="n">74.8</td><td class="n">85.4</td><td class="n">60.9</td><td class="n">98.5</td><td class="n"><b>25.6</b></td><td class="n">73.0</td><td class="n">1,545</td></tr><tr class="mine"><td class="n">18</td><td class="m">Inkling-2-Mini SQ-15 †</td><td>high</td><td class="n">74.0</td><td class="n">84.3</td><td class="n">61.8</td><td class="n">100.0</td><td class="n"><b>25.5</b></td><td class="n">74.5</td><td class="n">3,045</td></tr><tr class=""><td class="n">19</td><td class="m">Gemini 3.5 Flash-Lite</td><td>high</td><td class="n">68.7</td><td class="n">83.6</td><td class="n">52.6</td><td class="n">98.8</td><td class="n"><b>18.6</b></td><td class="n">80.1</td><td class="n">3,094</td></tr></tbody>
+  </table>
+  <div class="caption"><b>表 12.</b> 前沿模型面板与本次被测模型（†）。所有数值单位为 %，Gap 为百分点，Thought 为每次采样的平均思考 token 数。
+  原表的 ±95% CI 因版面省略。</div>
+
+  <h3>9.1 三点观察</h3>
+  <ul class="small">
+    <li><b>能力上限已在前沿区间。</b>family pass@4 = 99.97%，与 18 个模型的 98.5–100% 处于同一档，
+    说明「至少解出一次」这一层已经没有代差。</li>
+    <li><b>单次正确率落在快速档末段。</b>pass@1 = 74.02%，处于 GPT-6 Luna（74.8%）与 Gemini 3.5 Flash-Lite（68.7%）之间，位列全表倒数第三。</li>
+    <li><b>可靠性是断崖式落后。</b>family pass<sup>4</sup> = 25.48%，
+    仅高于 Gemini 3.5 Flash-Lite（18.6%），与 GPT-6 Luna（25.6%）几乎持平；Gap 达 74.5 pp，
+    与这两个模型同属「高能力、低可靠性」区间。</li>
+  </ul>
+
+  <div class="note"><b>可比性说明。</b>† 行与本表其余行<b>不是同一套测量条件</b>：题目不同（公开集 112 题 / 28 族 vs 完整 544 题 / 136 族）、
+  判分不同（非官方 DeepSeek V4.1 Flash + Kimi K3.1 Pro 交叉审核 vs 官方 Gemini 3.1 Pro）、执行方式不同（严格串行 vs 官方并发）、
+  解码参数也不同（未发送 temperature）。公开集与私有集的难度分布并不等同。
+  因此本表只用于<b>量级定位</b>——回答「这个本地小模型大致处在什么水平」，<b>不能当作榜单排名</b>。</div>
+
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>11 / 12</span></div>
 </section>
 
 <!-- 附录 A -->
@@ -532,7 +576,7 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
       <tr><td><b>合计</b></td><td class="n"><b>493</b></td><td class="n"><b>173</b></td><td class="n"><b>666</b></td></tr>
     </tbody>
   </table>
-  <div class="caption"><b>表 12.</b> 交叉审核的混淆矩阵（修正后口径）。判分模型的<b>精确率 100%</b>——
+  <div class="caption"><b>表 13.</b> 交叉审核的混淆矩阵（修正后口径）。判分模型的<b>精确率 100%</b>——
   被判为「对」的 485 条采样没有一条是误判；<b>召回率 98.38%</b>，
   即 8 条正确答案被漏判。误差方向单一：只会低估，不会高估。</div>
 
@@ -545,7 +589,7 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
       <tr><td>Task 371 / Sequence Manipulation</td><td class="n">1</td><td>答案与标准答案完全一致，仅多了逗号分隔</td></tr>
     </tbody>
   </table>
-  <div class="caption"><b>表 13.</b> 全部判分错误。8 条全部集中在「判错」侧，没有一条「判对」被推翻。</div>
+  <div class="caption"><b>表 14.</b> 全部判分错误。8 条全部集中在「判错」侧，没有一条「判对」被推翻。</div>
 
   <h3>A.3 典型案例：Task 33 的约束满足题</h3>
   <p class="small"><b>题目</b>：Write a one-sentence summary of a scary movie where no two consecutive words share the exact same first letter.</p>
@@ -561,7 +605,7 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
       <tr><td class="n">6</td><td class="small">A pale girl hides from a howling shadow.</td><td class="n">通过</td><td class="n">0</td></tr>
     </tbody>
   </table>
-  <div class="caption"><b>表 14.</b> 6 个答案经逐词首字母校验全部满足约束，但当初被 6 次判错。
+  <div class="caption"><b>表 15.</b> 6 个答案经逐词首字母校验全部满足约束，但当初被 6 次判错。
   决定性证据是同族的另外 3 道题：它们的标准答案同样是「某一句具体的话」，模型给出的 18 个回答
   也全部与标准答案不同，却均被判对——说明判分模型在同一题族内采用了不一致的标准。</div>
 
@@ -573,14 +617,14 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
       <tr><td>pass@1</td><td class="n">72.82%</td><td class="n">74.02%</td><td class="n">+1.20pp</td></tr>
     </tbody>
   </table>
-  <div class="caption"><b>表 15.</b> 修正前后的主指标。增量几乎全部来自 Task 33：该族原本因 6 次全被判错而
+  <div class="caption"><b>表 16.</b> 修正前后的主指标。增量几乎全部来自 Task 33：该族原本因 6 次全被判错而
   pass<sup>4</sup> = 0，修正后 6/6 全对、pass<sup>4</sup> = 1，单独贡献 1/28 ≈ 3.57pp。</div>
 
   <div class="note"><b>局限。</b>审核模型同样是 LLM，不是金标准；8 条分歧中有 7 条已用确定性方法复核
   （逐词首字母校验、逐字符比对），1 条（Task 225）靠人工阅读判断。多模态题审核时看不到图片，
   与判分模型条件相同。本报告只回答「判分按官方规则判得对不对」，未引入新的评分规则。</div>
 
-  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>11 / 11</span></div>
+  <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>12 / 12</span></div>
 </section>
 
 </body>
