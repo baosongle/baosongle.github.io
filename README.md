@@ -12,18 +12,22 @@
 - **日期**：2026-11-27
 - **范围**：Humanity's First Exam 公开集，112 道题 / 28 个题族 / 20 个能力子类
 - **方法**：每题独立采样 6 次（共 666 次有效推理），严格串行；判定使用官方 `LME_JUDGE_TEMPLATE`，
-  判分模型为 OpenCode Go 的 DeepSeek V4.1 Flash（非官方）
+  判分模型为 OpenCode Go 的 DeepSeek V4.1 Flash（非官方），并由 Kimi K3.1 Pro 交叉复核
 - **核心结果**：
 
-  | 指标 | 数值 |
-  |---|---|
-  | Family pass⁴（可靠性下限） | 21.90%（95% CI 8.57–36.19%） |
-  | pass@1（单次正确率） | 72.82% |
-  | Family pass@4（能力上限） | 99.89% |
-  | Reliability Gap | 77.99% |
+  | 指标 | 数值 | 原始判定 |
+  |---|---|---|
+  | Family pass⁴（可靠性下限） | **25.48%**（95% CI 11.19–40.95%） | 21.90% |
+  | pass@1（单次正确率） | **74.02%** | 72.82% |
+  | Family pass@4（能力上限） | **99.97%** | 99.89% |
+  | Reliability Gap | **74.50%** | 77.99% |
 
-  112 道题中 66 道全对、16 道一次都没对，呈明显双峰；最弱的能力子类是
-  Pragmatic Reasoning（12.5%）与 Negative Fact Verification（16.7%）。
+  112 道题中 67 道全对、15 道一次都没对，呈明显双峰；最弱的能力子类是
+  Pragmatic Reasoning（16.7%）与 Negative Fact Verification（16.7%）。
+
+- **判分质量审核**：全部 666 条判定另由 Kimi K3.1 Pro 逐条复核，发现 **8 条判分错误**
+  （全部为「模型答对却被判错」的漏判，其中 6 条集中在 Task 33 的约束满足题），
+  修正后主指标由 21.90% 升至 25.48%。详见报告附录 A。
 
 - **运行环境**：Intel i7-14700KF / RTX 4070 12 GB / 64 GB DDR5 / Windows 11；
   Strata 桌面版 v0.2.22，引擎 0.1.69，上下文 32K
