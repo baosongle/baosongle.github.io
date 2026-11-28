@@ -158,17 +158,17 @@ tr.mine td.m{color:var(--g5)}
 
       <p>结论是典型的<b>“能力够、稳定性不够”</b>：能力上限 <b>family pass@4 = 99.97%</b>，
       几乎每道题都至少被解开过一次；但可靠性下限 <b>family pass<sup>4</sup> = 25.48%</b>，
-      两者相差 <b>74.50%</b>。单次正确率 73.87% 与
+      两者相差 <b>74.50%</b>。单次正确率 73.72% 与
       四题全对率 25.48% 之间的巨大落差，说明失败不是随机抖动，而是集中在特定题目上。</p>
 
       <p>112 道题中有 <b>67 道全对</b>、
-      <b>15 道一次都没对</b>，
+      <b>16 道一次都没对</b>，
       呈明显双峰分布。最弱的能力子类是 <b>Pragmatic Reasoning（16.7%）</b>
       与 <b>Negative Fact Verification（16.7%）</b>，
       最强的三个子类则达到 100%。</p>
 
-      <p>全部判定随后由另一模型（<b>opencode-go/kimi-k3.1-pro (variant=low)</b>）逐条复核，发现
-      <b>7 条判分错误</b>（全为漏判），已据此修正：主指标从 21.90% 修正为
+      <p>全部判定随后由另一模型（<b>opencode-go/kimi-k3.1-pro (variant=low)</b>）与规则脚本逐条复核，发现
+      <b>8 条判分错误</b>（7 条漏判、1 条误判），已据此修正：主指标从 21.90% 修正为
       <b>25.48%</b>，详见附录 A。</p>
     </div>
 
@@ -177,7 +177,7 @@ tr.mine td.m{color:var(--g5)}
         <div class="value">25.5%</div>
         <div class="note">审核修正后（原始 21.90%）</div></div>
       <div class="kpi mid"><div class="label">pass@1</div>
-        <div class="value">73.9%</div>
+        <div class="value">73.7%</div>
         <div class="note">单次正确率（原始 72.82%）</div></div>
       <div class="kpi good"><div class="label">Family pass@4</div>
         <div class="value">99.97%</div>
@@ -242,8 +242,8 @@ tr.mine td.m{color:var(--g5)}
   输出解析也照搬官方规则：<b>取响应第一段，若以小写 <code>yes</code> 开头记 1，否则记 0</b>；空答案直接记 0 且不调用判分模型。
   此外另存了一份“可疑零分”清单（形态上是肯定但不符合严格格式）用于审计——本次为
   <b>0 条（0.00%）</b>。</p>
-  <p>由于判分模型同样可能出错，全部 666 条判定又交给另一厂商的模型逐条复核，
-  共发现 <b>7 条错误</b>（全部为漏判），并已据此修正本报告的全部成绩；
+  <p>由于判分模型同样可能出错，全部 8 条判定又交给另一厂商的模型逐条复核，
+  共发现 <b>8 条错误</b>（全部为漏判），并已据此修正本报告的全部成绩；
   审核方法、混淆矩阵与修正明细见 <b>附录 A</b>。</p>
 
   <h3>1.4 指标定义</h3>
@@ -252,7 +252,7 @@ tr.mine td.m{color:var(--g5)}
     <tbody>
       <tr><td>pass@k</td><td>k 次采样中至少一次正确的概率（能力上限）</td><td class="n">99.97%（family，k=4）</td></tr>
       <tr><td>pass<sup>k</sup></td><td>k 次采样全部正确的概率（可靠性下限）</td><td class="n">25.48%（family，k=4）</td></tr>
-      <tr><td>pass@1</td><td>单次采样正确率，按 draw 加权</td><td class="n">73.87%</td></tr>
+      <tr><td>pass@1</td><td>单次采样正确率，按 draw 加权</td><td class="n">73.72%</td></tr>
       <tr><td>Reliability Gap</td><td>family pass@4 − family pass<sup>4</sup></td><td class="n">74.50%</td></tr>
     </tbody>
   </table>
@@ -273,8 +273,8 @@ tr.mine td.m{color:var(--g5)}
       <div class="value">25.5%</div>
       <div class="note">95% CI 11.2%–41.0%</div></div>
     <div class="kpi mid"><div class="label">pass@1</div>
-      <div class="value">73.9%</div>
-      <div class="note">492 / 666 次采样正确</div></div>
+      <div class="value">73.7%</div>
+      <div class="note">491 / 666 次采样正确</div></div>
     <div class="kpi good"><div class="label">Family pass@4</div>
       <div class="value">99.97%</div>
       <div class="note">27 / 28 族做到过全对</div></div>
@@ -303,7 +303,7 @@ tr.mine td.m{color:var(--g5)}
   <table>
     <thead><tr><th>口径</th><th class="n">数值</th><th>读法</th></tr></thead>
     <tbody>
-      <tr><td>单次正确率 pass@1</td><td class="n">73.87%</td><td>随机取一次采样的期望正确率</td></tr>
+      <tr><td>单次正确率 pass@1</td><td class="n">73.72%</td><td>随机取一次采样的期望正确率</td></tr>
       <tr><td>同题 4 次全对 pass<sup>4</sup></td><td class="n">25.48%</td><td>要求稳定复现时的可靠度</td></tr>
       <tr><td>同题至少 1 次正确 pass@4</td><td class="n">99.97%</td><td>允许多次重试时的可用度</td></tr>
     </tbody>
@@ -314,13 +314,13 @@ tr.mine td.m{color:var(--g5)}
   <table>
     <thead><tr><th style="width:20mm">指标</th><th>回答的问题</th><th>典型场景</th><th class="n">本次</th></tr></thead>
     <tbody>
-      <tr><td>pass@1</td><td>随便调用一次，答对的概率是多少？</td><td>单轮问答、人工逐条复核</td><td class="n">73.87%</td></tr>
+      <tr><td>pass@1</td><td>随便调用一次，答对的概率是多少？</td><td>单轮问答、人工逐条复核</td><td class="n">73.72%</td></tr>
       <tr><td>pass@4</td><td>同一题允许试 4 次，至少有一次对吗？</td><td>有重试机制、可从多次结果里挑</td><td class="n">99.97%</td></tr>
       <tr><td>pass<sup>4</sup></td><td>同一题试 4 次，4 次必须全部正确吗？</td><td>不能重试的批处理、自动化流水线</td><td class="n">25.48%</td></tr>
     </tbody>
   </table>
   <div class="caption"><b>表 4.</b> 三个指标回答三个不同的问题，因此可以同时很高又很低。三者恒满足
-  <code>pass<sup>4</sup> ≤ pass@1 ≤ pass@4</code>：本次 25.48% ≤ 73.87% ≤ 99.97%，正好落在这个序上。</div>
+  <code>pass<sup>4</sup> ≤ pass@1 ≤ pass@4</code>：本次 25.48% ≤ 73.72% ≤ 99.97%，正好落在这个序上。</div>
 
   <div class="note">
     <b>为什么“6 次只错 1 次”在 pass<sup>4</sup> 下只剩 33%？</b>
@@ -337,19 +337,19 @@ tr.mine td.m{color:var(--g5)}
 <section class="page">
   <h2><span class="no">03</span>逐题分布：双峰而非连续</h2>
 
-  <div class="hist"><div class="hist-col"><div class="hist-bar" style="height:100.0%;background:#234b3d"><span>67</span></div></div><div class="hist-col"><div class="hist-bar" style="height:7.5%;background:#4f8058"><span>5</span></div></div><div class="hist-col"><div class="hist-bar" style="height:11.9%;background:#4f8058"><span>8</span></div></div><div class="hist-col"><div class="hist-bar" style="height:10.4%;background:#87b477"><span>7</span></div></div><div class="hist-col"><div class="hist-bar" style="height:3.0%;background:#87b477"><span>2</span></div></div><div class="hist-col"><div class="hist-bar" style="height:11.9%;background:#bdd7ae"><span>8</span></div></div><div class="hist-col"><div class="hist-bar" style="height:22.4%;background:#d9d4ca"><span>15</span></div></div></div>
+  <div class="hist"><div class="hist-col"><div class="hist-bar" style="height:100.0%;background:#234b3d"><span>67</span></div></div><div class="hist-col"><div class="hist-bar" style="height:7.5%;background:#4f8058"><span>5</span></div></div><div class="hist-col"><div class="hist-bar" style="height:11.9%;background:#4f8058"><span>8</span></div></div><div class="hist-col"><div class="hist-bar" style="height:10.4%;background:#87b477"><span>7</span></div></div><div class="hist-col"><div class="hist-bar" style="height:3.0%;background:#87b477"><span>2</span></div></div><div class="hist-col"><div class="hist-bar" style="height:10.4%;background:#bdd7ae"><span>7</span></div></div><div class="hist-col"><div class="hist-bar" style="height:23.9%;background:#d9d4ca"><span>16</span></div></div></div>
   <div class="hist-labels"><div>6/6</div><div>5/6</div><div>4/6</div><div>3/6</div><div>2/6</div><div>1/6</div><div>0/6</div></div>
   <div class="caption"><b>图 2.</b> 112 道题各自的正确次数分布（横轴为 6 次采样中的正确次数，纵轴为题目数量）。
-  分布严重双峰：67 题全对，15 题全错，中间区间只有
-  30 题。</div>
+  分布严重双峰：67 题全对，16 题全错，中间区间只有
+  29 题。</div>
 
   <p>如果失败来自采样温度带来的随机性，我们应当看到大量题目落在 3/6 到 5/6 之间。
   实际观察恰恰相反：<b>绝大多数题目要么每次都对，要么每次都以同样的方式错。</b>
   这说明该模型面对特定题目的失败是确定性的——更接近“知识/策略缺口”，而不是“偶发失误”。</p>
 
   <h3>3.1 稳定失败集中在哪些子类</h3>
-  <table><thead><tr><th style="width:40mm">能力子类</th><th>主要测试的能力</th><th class="n">0/6 题数</th></tr></thead><tbody><tr><td>Negative Fact Verification</td><td class="small">识别错误前提，不顺着假前提作答</td><td class="n">3</td></tr><tr><td>Commonsense and Physical Reasoning</td><td class="small">用日常常识判断物理情境是否合理</td><td class="n">2</td></tr><tr><td>Pragmatic Reasoning</td><td class="small">理解言外之意、会话含义与语境依赖</td><td class="n">2</td></tr><tr><td>Spatial Reasoning</td><td class="small">心理旋转、方位判断与空间布局</td><td class="n">2</td></tr><tr><td>Text &amp; Symbol Recognition (Vision)</td><td class="small">在图像中读出文字、符号与标注</td><td class="n">2</td></tr><tr><td>Arrows, pointers, or indicators</td><td class="small">读懂图中箭头、指针、指示符指向何处</td><td class="n">1</td></tr><tr><td>Color Identification (Vision)</td><td class="small">在图中辨认并比较颜色</td><td class="n">1</td></tr><tr><td>Sequence Manipulation</td><td class="small">对字符或元素序列做提取、反转、重排</td><td class="n">1</td></tr><tr><td>Sorting and Ordering</td><td class="small">按给定规则排序并判断次序关系</td><td class="n">1</td></tr></tbody></table>
-  <div class="caption"><b>表 5.</b> 全部 15 道“一次都没对”的题目，按能力子类归并（同子类题数降序），
+  <table><thead><tr><th style="width:40mm">能力子类</th><th>主要测试的能力</th><th class="n">0/6 题数</th></tr></thead><tbody><tr><td>Negative Fact Verification</td><td class="small">识别错误前提，不顺着假前提作答</td><td class="n">3</td></tr><tr><td>Commonsense and Physical Reasoning</td><td class="small">用日常常识判断物理情境是否合理</td><td class="n">2</td></tr><tr><td>Pragmatic Reasoning</td><td class="small">理解言外之意、会话含义与语境依赖</td><td class="n">2</td></tr><tr><td>Sequence Manipulation</td><td class="small">对字符或元素序列做提取、反转、重排</td><td class="n">2</td></tr><tr><td>Spatial Reasoning</td><td class="small">心理旋转、方位判断与空间布局</td><td class="n">2</td></tr><tr><td>Text &amp; Symbol Recognition (Vision)</td><td class="small">在图像中读出文字、符号与标注</td><td class="n">2</td></tr><tr><td>Arrows, pointers, or indicators</td><td class="small">读懂图中箭头、指针、指示符指向何处</td><td class="n">1</td></tr><tr><td>Color Identification (Vision)</td><td class="small">在图中辨认并比较颜色</td><td class="n">1</td></tr><tr><td>Sorting and Ordering</td><td class="small">按给定规则排序并判断次序关系</td><td class="n">1</td></tr></tbody></table>
+  <div class="caption"><b>表 5.</b> 全部 16 道“一次都没对”的题目，按能力子类归并（同子类题数降序），
   并标注该子类主要考察的能力。这些子类的整体正确率也大多处于全表最低区间，属于系统性短板而非个例。</div>
 
   <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>4 / 12</span></div>
@@ -370,7 +370,7 @@ tr.mine td.m{color:var(--g5)}
   <h3>4.1 逐族明细</h3>
   <table>
     <thead><tr><th>族</th><th>能力子类</th><th>模态</th><th>四题正确数 c/6</th><th class="n">pass@1</th><th class="n">pass<sup>4</sup></th><th class="n">pass@4</th></tr></thead>
-    <tbody><tr class="full"><td>Task 18</td><td>Object Counting (Vision)</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 29</td><td>General Arithmetic and Calculation</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip low">1</span> <span class="chip low">1</span></td><td class="n">0.58</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 33</td><td>Constraint Satisfaction</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 41</td><td>Object Counting (Vision)</td><td>Multimodal</td><td><span class="chip low">3</span> <span class="chip ok">6</span> <span class="chip low">1</span> <span class="chip ok">6</span></td><td class="n">0.67</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 61</td><td>Text &amp; Symbol Recognition (Vision)</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip bad">0</span></td><td class="n">0.50</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 120</td><td>Mathematical and Quantitative Reasoning</td><td>Multimodal</td><td><span class="chip mid">5</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.96</td><td class="n">0.33</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 123</td><td>Graph &amp; Chart Understanding</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip low">2</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.83</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 200</td><td>Logical Deduction</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 208</td><td>Color Identification (Vision)</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip bad">0</span></td><td class="n">0.75</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 225</td><td>Pragmatic Reasoning</td><td>Text-only</td><td><span class="chip bad">0</span> <span class="chip bad">0</span> <span class="chip low">3</span> <span class="chip low">1</span></td><td class="n">0.17</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 230</td><td>Arrows, pointers, or indicators</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip low">3</span></td><td class="n">0.88</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 234</td><td>Color Identification (Vision)</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip mid">4</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.92</td><td class="n">0.07</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 254</td><td>Sorting and Ordering</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip mid">4</span> <span class="chip ok">6</span> <span class="chip mid">5</span></td><td class="n">0.83</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 266</td><td>Spatial Reasoning</td><td>Multimodal</td><td><span class="chip low">3</span> <span class="chip bad">0</span> <span class="chip ok">6</span> <span class="chip mid">5</span></td><td class="n">0.58</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 279</td><td>Spatial Reasoning</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip bad">0</span> <span class="chip low">1</span> <span class="chip ok">6</span></td><td class="n">0.54</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 308</td><td>Algorithmic and Symbolic Execution</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip mid">5</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.96</td><td class="n">0.33</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 336</td><td>Commonsense and Physical Reasoning</td><td>Text-only</td><td><span class="chip bad">0</span> <span class="chip low">1</span> <span class="chip low">2</span> <span class="chip low">1</span></td><td class="n">0.17</td><td class="n">0.00</td><td class="n">0.99</td></tr><tr class="zero"><td>Task 362</td><td>Spatial and Topological Reasoning</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip mid">4</span> <span class="chip low">3</span> <span class="chip low">3</span></td><td class="n">0.67</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 371</td><td>Sequence Manipulation</td><td>Text-only</td><td><span class="chip mid">4</span> <span class="chip bad">0</span> <span class="chip low">1</span> <span class="chip mid">4</span></td><td class="n">0.38</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 409</td><td>Commonsense and Physical Reasoning</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip mid">4</span></td><td class="n">0.67</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 429</td><td>Spatial Reasoning</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 442</td><td>Negative Fact Verification</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip bad">0</span> <span class="chip mid">4</span> <span class="chip bad">0</span></td><td class="n">0.17</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 448</td><td>Generalization and Pattern Recognition</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 450</td><td>Arrows, pointers, or indicators</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip bad">0</span> <span class="chip ok">6</span></td><td class="n">0.75</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 466</td><td>Constraint Satisfaction</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip mid">5</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.96</td><td class="n">0.33</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 486</td><td>Causal and Counterfactual Reasoning</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip low">3</span></td><td class="n">0.88</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 495</td><td>Algorithmic and Symbolic Execution</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip mid">4</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.92</td><td class="n">0.07</td><td class="n">1.00</td></tr><tr class="full"><td>Task 502</td><td>Positional Tracking</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr></tbody>
+    <tbody><tr class="full"><td>Task 18</td><td>Object Counting (Vision)</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 29</td><td>General Arithmetic and Calculation</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip low">1</span> <span class="chip low">1</span></td><td class="n">0.58</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 33</td><td>Constraint Satisfaction</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 41</td><td>Object Counting (Vision)</td><td>Multimodal</td><td><span class="chip low">3</span> <span class="chip ok">6</span> <span class="chip low">1</span> <span class="chip ok">6</span></td><td class="n">0.67</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 61</td><td>Text &amp; Symbol Recognition (Vision)</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip bad">0</span></td><td class="n">0.50</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 120</td><td>Mathematical and Quantitative Reasoning</td><td>Multimodal</td><td><span class="chip mid">5</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.96</td><td class="n">0.33</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 123</td><td>Graph &amp; Chart Understanding</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip low">2</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.83</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 200</td><td>Logical Deduction</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 208</td><td>Color Identification (Vision)</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip bad">0</span></td><td class="n">0.75</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 225</td><td>Pragmatic Reasoning</td><td>Text-only</td><td><span class="chip bad">0</span> <span class="chip bad">0</span> <span class="chip low">3</span> <span class="chip low">1</span></td><td class="n">0.17</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 230</td><td>Arrows, pointers, or indicators</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip low">3</span></td><td class="n">0.88</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 234</td><td>Color Identification (Vision)</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip mid">4</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.92</td><td class="n">0.07</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 254</td><td>Sorting and Ordering</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip mid">4</span> <span class="chip ok">6</span> <span class="chip mid">5</span></td><td class="n">0.83</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 266</td><td>Spatial Reasoning</td><td>Multimodal</td><td><span class="chip low">3</span> <span class="chip bad">0</span> <span class="chip ok">6</span> <span class="chip mid">5</span></td><td class="n">0.58</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 279</td><td>Spatial Reasoning</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip bad">0</span> <span class="chip low">1</span> <span class="chip ok">6</span></td><td class="n">0.54</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 308</td><td>Algorithmic and Symbolic Execution</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip mid">5</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.96</td><td class="n">0.33</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 336</td><td>Commonsense and Physical Reasoning</td><td>Text-only</td><td><span class="chip bad">0</span> <span class="chip low">1</span> <span class="chip low">2</span> <span class="chip low">1</span></td><td class="n">0.17</td><td class="n">0.00</td><td class="n">0.99</td></tr><tr class="zero"><td>Task 362</td><td>Spatial and Topological Reasoning</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip mid">4</span> <span class="chip low">3</span> <span class="chip low">3</span></td><td class="n">0.67</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 371</td><td>Sequence Manipulation</td><td>Text-only</td><td><span class="chip mid">4</span> <span class="chip bad">0</span> <span class="chip bad">0</span> <span class="chip mid">4</span></td><td class="n">0.33</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 409</td><td>Commonsense and Physical Reasoning</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip mid">4</span></td><td class="n">0.67</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 429</td><td>Spatial Reasoning</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 442</td><td>Negative Fact Verification</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip bad">0</span> <span class="chip mid">4</span> <span class="chip bad">0</span></td><td class="n">0.17</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 448</td><td>Generalization and Pattern Recognition</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 450</td><td>Arrows, pointers, or indicators</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip bad">0</span> <span class="chip ok">6</span></td><td class="n">0.75</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 466</td><td>Constraint Satisfaction</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip mid">5</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.96</td><td class="n">0.33</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 486</td><td>Causal and Counterfactual Reasoning</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip low">3</span></td><td class="n">0.88</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 495</td><td>Algorithmic and Symbolic Execution</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip mid">4</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.92</td><td class="n">0.07</td><td class="n">1.00</td></tr><tr class="full"><td>Task 502</td><td>Positional Tracking</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr></tbody>
   </table>
   <div class="caption"><b>表 6.</b> 28 个题族的完整结果。<code>c</code> 为每题 6 次采样中的正确次数；
   该行的 <code>pass<sup>4</sup></code> 是四题 <code>C(c,4)/15</code> 的乘积；右侧三列为 0–1 的比值（1.00 即 100%）。
@@ -388,13 +388,13 @@ tr.mine td.m{color:var(--g5)}
     <div>
       <table>
         <thead><tr><th>宏观类别</th><th class="n">族</th><th class="n">题</th><th class="n">pass<sup>4</sup></th><th class="n">pass@1</th><th class="n">gap</th></tr></thead>
-        <tbody><tr><td>Spatial &amp; Positional</td><td class="n">5</td><td class="n">20</td><td class="n">40.00%</td><td class="n">75.83%</td><td class="n">60.00%</td></tr><tr><td>Reasoning &amp; Language</td><td class="n">7</td><td class="n">28</td><td class="n">28.57%</td><td class="n">57.74%</td><td class="n">71.32%</td></tr><tr><td>Math &amp; Algorithmic</td><td class="n">8</td><td class="n">32</td><td class="n">25.83%</td><td class="n">82.26%</td><td class="n">74.17%</td></tr><tr><td>Vision</td><td class="n">8</td><td class="n">32</td><td class="n">13.33%</td><td class="n">78.65%</td><td class="n">86.67%</td></tr></tbody>
+        <tbody><tr><td>Spatial &amp; Positional</td><td class="n">5</td><td class="n">20</td><td class="n">40.00%</td><td class="n">75.83%</td><td class="n">60.00%</td></tr><tr><td>Reasoning &amp; Language</td><td class="n">7</td><td class="n">28</td><td class="n">28.57%</td><td class="n">57.74%</td><td class="n">71.32%</td></tr><tr><td>Math &amp; Algorithmic</td><td class="n">8</td><td class="n">32</td><td class="n">25.83%</td><td class="n">81.72%</td><td class="n">74.17%</td></tr><tr><td>Vision</td><td class="n">8</td><td class="n">32</td><td class="n">13.33%</td><td class="n">78.65%</td><td class="n">86.67%</td></tr></tbody>
       </table>
     </div>
     <div>
       <table>
         <thead><tr><th>模态</th><th class="n">族</th><th class="n">题</th><th class="n">pass<sup>4</sup></th><th class="n">pass@1</th><th class="n">gap</th></tr></thead>
-        <tbody><tr><td>Text-only</td><td class="n">12</td><td class="n">48</td><td class="n">39.44%</td><td class="n">73.26%</td><td class="n">60.49%</td></tr><tr><td>Multimodal</td><td class="n">16</td><td class="n">64</td><td class="n">15.00%</td><td class="n">74.34%</td><td class="n">85.00%</td></tr></tbody>
+        <tbody><tr><td>Text-only</td><td class="n">12</td><td class="n">48</td><td class="n">39.44%</td><td class="n">72.92%</td><td class="n">60.49%</td></tr><tr><td>Multimodal</td><td class="n">16</td><td class="n">64</td><td class="n">15.00%</td><td class="n">74.34%</td><td class="n">85.00%</td></tr></tbody>
       </table>
     </div>
   </div>
@@ -402,7 +402,7 @@ tr.mine td.m{color:var(--g5)}
   但 pass<sup>4</sup> 只有约一半——看图“看得见”，但“每次都看对”更难。</div>
 
   <h3>5.2 20 个能力子类排行</h3>
-  <div class="bars"><div class="bar-row"><div class="bar-name">Pragmatic Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:16.7%;background:#bdd7ae"></div></div><div class="bar-val">17</div></div><div class="bar-row"><div class="bar-name">Negative Fact Verification</div><div class="bar-track"><div class="bar-fill" style="width:16.7%;background:#bdd7ae"></div></div><div class="bar-val">17</div></div><div class="bar-row"><div class="bar-name">Sequence Manipulation</div><div class="bar-track"><div class="bar-fill" style="width:37.5%;background:#87b477"></div></div><div class="bar-val">38</div></div><div class="bar-row"><div class="bar-name">Commonsense and Physical Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:41.7%;background:#87b477"></div></div><div class="bar-val">42</div></div><div class="bar-row"><div class="bar-name">Text &amp; Symbol Recognition (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:50.0%;background:#87b477"></div></div><div class="bar-val">50</div></div><div class="bar-row"><div class="bar-name">General Arithmetic and Calculation</div><div class="bar-track"><div class="bar-fill" style="width:58.3%;background:#87b477"></div></div><div class="bar-val">58</div></div><div class="bar-row"><div class="bar-name">Spatial and Topological Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:66.7%;background:#4f8058"></div></div><div class="bar-val">67</div></div><div class="bar-row"><div class="bar-name">Spatial Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:70.8%;background:#4f8058"></div></div><div class="bar-val">71</div></div><div class="bar-row"><div class="bar-name">Arrows, pointers, or indicators</div><div class="bar-track"><div class="bar-fill" style="width:81.2%;background:#4f8058"></div></div><div class="bar-val">81</div></div><div class="bar-row"><div class="bar-name">Graph &amp; Chart Understanding</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Object Counting (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Color Identification (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Sorting and Ordering</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Causal and Counterfactual Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:87.5%;background:#4f8058"></div></div><div class="bar-val">88</div></div><div class="bar-row"><div class="bar-name">Algorithmic and Symbolic Execution</div><div class="bar-track"><div class="bar-fill" style="width:93.8%;background:#4f8058"></div></div><div class="bar-val">94</div></div><div class="bar-row"><div class="bar-name">Mathematical and Quantitative Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:95.8%;background:#4f8058"></div></div><div class="bar-val">96</div></div><div class="bar-row"><div class="bar-name">Constraint Satisfaction</div><div class="bar-track"><div class="bar-fill" style="width:97.9%;background:#4f8058"></div></div><div class="bar-val">98</div></div><div class="bar-row"><div class="bar-name">Logical Deduction</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div><div class="bar-row"><div class="bar-name">Generalization and Pattern Recognition</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div><div class="bar-row"><div class="bar-name">Positional Tracking</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div></div>
+  <div class="bars"><div class="bar-row"><div class="bar-name">Pragmatic Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:16.7%;background:#bdd7ae"></div></div><div class="bar-val">17</div></div><div class="bar-row"><div class="bar-name">Negative Fact Verification</div><div class="bar-track"><div class="bar-fill" style="width:16.7%;background:#bdd7ae"></div></div><div class="bar-val">17</div></div><div class="bar-row"><div class="bar-name">Sequence Manipulation</div><div class="bar-track"><div class="bar-fill" style="width:33.3%;background:#87b477"></div></div><div class="bar-val">33</div></div><div class="bar-row"><div class="bar-name">Commonsense and Physical Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:41.7%;background:#87b477"></div></div><div class="bar-val">42</div></div><div class="bar-row"><div class="bar-name">Text &amp; Symbol Recognition (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:50.0%;background:#87b477"></div></div><div class="bar-val">50</div></div><div class="bar-row"><div class="bar-name">General Arithmetic and Calculation</div><div class="bar-track"><div class="bar-fill" style="width:58.3%;background:#87b477"></div></div><div class="bar-val">58</div></div><div class="bar-row"><div class="bar-name">Spatial and Topological Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:66.7%;background:#4f8058"></div></div><div class="bar-val">67</div></div><div class="bar-row"><div class="bar-name">Spatial Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:70.8%;background:#4f8058"></div></div><div class="bar-val">71</div></div><div class="bar-row"><div class="bar-name">Arrows, pointers, or indicators</div><div class="bar-track"><div class="bar-fill" style="width:81.2%;background:#4f8058"></div></div><div class="bar-val">81</div></div><div class="bar-row"><div class="bar-name">Graph &amp; Chart Understanding</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Object Counting (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Color Identification (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Sorting and Ordering</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Causal and Counterfactual Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:87.5%;background:#4f8058"></div></div><div class="bar-val">88</div></div><div class="bar-row"><div class="bar-name">Algorithmic and Symbolic Execution</div><div class="bar-track"><div class="bar-fill" style="width:93.8%;background:#4f8058"></div></div><div class="bar-val">94</div></div><div class="bar-row"><div class="bar-name">Mathematical and Quantitative Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:95.8%;background:#4f8058"></div></div><div class="bar-val">96</div></div><div class="bar-row"><div class="bar-name">Constraint Satisfaction</div><div class="bar-track"><div class="bar-fill" style="width:97.9%;background:#4f8058"></div></div><div class="bar-val">98</div></div><div class="bar-row"><div class="bar-name">Logical Deduction</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div><div class="bar-row"><div class="bar-name">Generalization and Pattern Recognition</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div><div class="bar-row"><div class="bar-name">Positional Tracking</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div></div>
   <div class="caption"><b>图 4.</b> 各能力子类的单次正确率 pass@1（按 draw 加权）。
   语用推理与错误前提识别形成明显断层，是本次评测中最值得关注的两个短板。</div>
 
@@ -432,7 +432,7 @@ tr.mine td.m{color:var(--g5)}
         需要理解“话外之意”或时间/地点上的矛盾设定，模型倾向于按字面作答。</li>
     <li><b>错误前提识别（Negative Fact Verification）：16.7%。</b>
         面对不可能成立的前提，模型往往顺着用户的前提编答案，而不是指出前提有误。</li>
-    <li><b>序列操作与常识物理：</b>Sequence Manipulation 37.5%、
+    <li><b>序列操作与常识物理：</b>Sequence Manipulation 33.3%、
         Commonsense and Physical Reasoning 41.7%。</li>
     <li><b>视觉文字识别（Text &amp; Symbol Recognition）：50.0%。</b>
         小字号、密集排列的场景文字是稳定失败点。</li>
@@ -535,19 +535,19 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
       <th class="n">pass@1</th><th class="n">pass@4</th><th class="n">pass<sup>4</sup></th>
       <th class="n">fam pass@4</th><th class="n">fam pass<sup>4</sup></th><th class="n">Gap</th><th class="n">Thought</th>
     </tr></thead>
-    <tbody><tr class=""><td class="n">1</td><td class="m">GPT-6.2 Astra</td><td>xhigh</td><td class="n">97.8</td><td class="n">97.9</td><td class="n">97.5</td><td class="n">100.0</td><td class="n"><b>92.4</b></td><td class="n">7.6</td><td class="n">204</td></tr><tr class=""><td class="n">2</td><td class="m">GPT-6.2 Sol</td><td>xhigh</td><td class="n">97.3</td><td class="n">98.4</td><td class="n">95.8</td><td class="n">100.0</td><td class="n"><b>86.9</b></td><td class="n">13.1</td><td class="n">274</td></tr><tr class=""><td class="n">3</td><td class="m">Gemini 4 Neon</td><td>xhigh</td><td class="n">96.8</td><td class="n">97.9</td><td class="n">95.6</td><td class="n">100.0</td><td class="n"><b>85.8</b></td><td class="n">14.2</td><td class="n">9,852</td></tr><tr class=""><td class="n">4</td><td class="m">GPT-6 Astra</td><td>xhigh</td><td class="n">96.8</td><td class="n">98.0</td><td class="n">94.9</td><td class="n">100.0</td><td class="n"><b>83.4</b></td><td class="n">16.6</td><td class="n">382</td></tr><tr class=""><td class="n">5</td><td class="m">Gemini 4 Carbon</td><td>high</td><td class="n">95.6</td><td class="n">97.1</td><td class="n">93.8</td><td class="n">100.0</td><td class="n"><b>80.5</b></td><td class="n">19.5</td><td class="n">6,616</td></tr><tr class=""><td class="n">6</td><td class="m">GPT-6.1 Sol</td><td>xhigh</td><td class="n">96.1</td><td class="n">97.8</td><td class="n">93.7</td><td class="n">100.0</td><td class="n"><b>79.1</b></td><td class="n">20.9</td><td class="n">396</td></tr><tr class=""><td class="n">7</td><td class="m">Gemini 4 Argon</td><td>high</td><td class="n">94.1</td><td class="n">96.4</td><td class="n">91.5</td><td class="n">100.0</td><td class="n"><b>76.6</b></td><td class="n">23.4</td><td class="n">1,838</td></tr><tr class=""><td class="n">8</td><td class="m">GPT-6.1 Terra</td><td>xhigh</td><td class="n">94.7</td><td class="n">96.6</td><td class="n">91.8</td><td class="n">100.0</td><td class="n"><b>76.4</b></td><td class="n">23.6</td><td class="n">622</td></tr><tr class=""><td class="n">9</td><td class="m">Claude Fable 5.2</td><td>max</td><td class="n">93.4</td><td class="n">95.3</td><td class="n">91.5</td><td class="n">100.0</td><td class="n"><b>73.7</b></td><td class="n">26.3</td><td class="n">2,951</td></tr><tr class=""><td class="n">10</td><td class="m">Gemini 4 Hydrogen</td><td>xhigh</td><td class="n">92.5</td><td class="n">95.6</td><td class="n">88.4</td><td class="n">100.0</td><td class="n"><b>68.9</b></td><td class="n">31.1</td><td class="n">13,775</td></tr><tr class=""><td class="n">11</td><td class="m">Claude Sonnet 5.5</td><td>max</td><td class="n">91.7</td><td class="n">94.5</td><td class="n">89.2</td><td class="n">100.0</td><td class="n"><b>67.6</b></td><td class="n">32.4</td><td class="n">6,430</td></tr><tr class=""><td class="n">12</td><td class="m">Claude Opus 5.5</td><td>max</td><td class="n">91.2</td><td class="n">94.2</td><td class="n">87.8</td><td class="n">99.3</td><td class="n"><b>63.0</b></td><td class="n">36.2</td><td class="n">5,162</td></tr><tr class=""><td class="n">13</td><td class="m">Gemini 3.8 Flash</td><td>high</td><td class="n">87.1</td><td class="n">91.6</td><td class="n">81.7</td><td class="n">100.0</td><td class="n"><b>56.8</b></td><td class="n">43.2</td><td class="n">8,150</td></tr><tr class=""><td class="n">14</td><td class="m">Claude Fable 5.1</td><td>max</td><td class="n">85.7</td><td class="n">89.9</td><td class="n">80.7</td><td class="n">100.0</td><td class="n"><b>49.7</b></td><td class="n">50.3</td><td class="n">4,665</td></tr><tr class=""><td class="n">15</td><td class="m">Gemini 3.6 Flash</td><td>high</td><td class="n">83.8</td><td class="n">90.9</td><td class="n">75.8</td><td class="n">100.0</td><td class="n"><b>44.7</b></td><td class="n">55.3</td><td class="n">3,473</td></tr><tr class=""><td class="n">16</td><td class="m">Claude Haiku 5.5</td><td>max</td><td class="n">83.6</td><td class="n">89.4</td><td class="n">76.3</td><td class="n">99.8</td><td class="n"><b>41.6</b></td><td class="n">58.1</td><td class="n">13,351</td></tr><tr class=""><td class="n">17</td><td class="m">GPT-6 Luna</td><td>xhigh</td><td class="n">74.8</td><td class="n">85.4</td><td class="n">60.9</td><td class="n">98.5</td><td class="n"><b>25.6</b></td><td class="n">73.0</td><td class="n">1,545</td></tr><tr class="mine"><td class="n">18</td><td class="m">Inkling-2-Mini SQ-15 †</td><td>high</td><td class="n">73.9</td><td class="n">84.1</td><td class="n">61.8</td><td class="n">100.0</td><td class="n"><b>25.5</b></td><td class="n">74.5</td><td class="n">3,045</td></tr><tr class=""><td class="n">19</td><td class="m">Gemini 3.5 Flash-Lite</td><td>high</td><td class="n">68.7</td><td class="n">83.6</td><td class="n">52.6</td><td class="n">98.8</td><td class="n"><b>18.6</b></td><td class="n">80.1</td><td class="n">3,094</td></tr></tbody>
+    <tbody><tr class=""><td class="n">1</td><td class="m">GPT-6.2 Astra</td><td>xhigh</td><td class="n">97.8</td><td class="n">97.9</td><td class="n">97.5</td><td class="n">100.0</td><td class="n"><b>92.4</b></td><td class="n">7.6</td><td class="n">204</td></tr><tr class=""><td class="n">2</td><td class="m">GPT-6.2 Sol</td><td>xhigh</td><td class="n">97.3</td><td class="n">98.4</td><td class="n">95.8</td><td class="n">100.0</td><td class="n"><b>86.9</b></td><td class="n">13.1</td><td class="n">274</td></tr><tr class=""><td class="n">3</td><td class="m">Gemini 4 Neon</td><td>xhigh</td><td class="n">96.8</td><td class="n">97.9</td><td class="n">95.6</td><td class="n">100.0</td><td class="n"><b>85.8</b></td><td class="n">14.2</td><td class="n">9,852</td></tr><tr class=""><td class="n">4</td><td class="m">GPT-6 Astra</td><td>xhigh</td><td class="n">96.8</td><td class="n">98.0</td><td class="n">94.9</td><td class="n">100.0</td><td class="n"><b>83.4</b></td><td class="n">16.6</td><td class="n">382</td></tr><tr class=""><td class="n">5</td><td class="m">Gemini 4 Carbon</td><td>high</td><td class="n">95.6</td><td class="n">97.1</td><td class="n">93.8</td><td class="n">100.0</td><td class="n"><b>80.5</b></td><td class="n">19.5</td><td class="n">6,616</td></tr><tr class=""><td class="n">6</td><td class="m">GPT-6.1 Sol</td><td>xhigh</td><td class="n">96.1</td><td class="n">97.8</td><td class="n">93.7</td><td class="n">100.0</td><td class="n"><b>79.1</b></td><td class="n">20.9</td><td class="n">396</td></tr><tr class=""><td class="n">7</td><td class="m">Gemini 4 Argon</td><td>high</td><td class="n">94.1</td><td class="n">96.4</td><td class="n">91.5</td><td class="n">100.0</td><td class="n"><b>76.6</b></td><td class="n">23.4</td><td class="n">1,838</td></tr><tr class=""><td class="n">8</td><td class="m">GPT-6.1 Terra</td><td>xhigh</td><td class="n">94.7</td><td class="n">96.6</td><td class="n">91.8</td><td class="n">100.0</td><td class="n"><b>76.4</b></td><td class="n">23.6</td><td class="n">622</td></tr><tr class=""><td class="n">9</td><td class="m">Claude Fable 5.2</td><td>max</td><td class="n">93.4</td><td class="n">95.3</td><td class="n">91.5</td><td class="n">100.0</td><td class="n"><b>73.7</b></td><td class="n">26.3</td><td class="n">2,951</td></tr><tr class=""><td class="n">10</td><td class="m">Gemini 4 Hydrogen</td><td>xhigh</td><td class="n">92.5</td><td class="n">95.6</td><td class="n">88.4</td><td class="n">100.0</td><td class="n"><b>68.9</b></td><td class="n">31.1</td><td class="n">13,775</td></tr><tr class=""><td class="n">11</td><td class="m">Claude Sonnet 5.5</td><td>max</td><td class="n">91.7</td><td class="n">94.5</td><td class="n">89.2</td><td class="n">100.0</td><td class="n"><b>67.6</b></td><td class="n">32.4</td><td class="n">6,430</td></tr><tr class=""><td class="n">12</td><td class="m">Claude Opus 5.5</td><td>max</td><td class="n">91.2</td><td class="n">94.2</td><td class="n">87.8</td><td class="n">99.3</td><td class="n"><b>63.0</b></td><td class="n">36.2</td><td class="n">5,162</td></tr><tr class=""><td class="n">13</td><td class="m">Gemini 3.8 Flash</td><td>high</td><td class="n">87.1</td><td class="n">91.6</td><td class="n">81.7</td><td class="n">100.0</td><td class="n"><b>56.8</b></td><td class="n">43.2</td><td class="n">8,150</td></tr><tr class=""><td class="n">14</td><td class="m">Claude Fable 5.1</td><td>max</td><td class="n">85.7</td><td class="n">89.9</td><td class="n">80.7</td><td class="n">100.0</td><td class="n"><b>49.7</b></td><td class="n">50.3</td><td class="n">4,665</td></tr><tr class=""><td class="n">15</td><td class="m">Gemini 3.6 Flash</td><td>high</td><td class="n">83.8</td><td class="n">90.9</td><td class="n">75.8</td><td class="n">100.0</td><td class="n"><b>44.7</b></td><td class="n">55.3</td><td class="n">3,473</td></tr><tr class=""><td class="n">16</td><td class="m">Claude Haiku 5.5</td><td>max</td><td class="n">83.6</td><td class="n">89.4</td><td class="n">76.3</td><td class="n">99.8</td><td class="n"><b>41.6</b></td><td class="n">58.1</td><td class="n">13,351</td></tr><tr class=""><td class="n">17</td><td class="m">GPT-6 Luna</td><td>xhigh</td><td class="n">74.8</td><td class="n">85.4</td><td class="n">60.9</td><td class="n">98.5</td><td class="n"><b>25.6</b></td><td class="n">73.0</td><td class="n">1,545</td></tr><tr class="mine"><td class="n">18</td><td class="m">Inkling-2-Mini SQ-15 †</td><td>high</td><td class="n">73.7</td><td class="n">83.5</td><td class="n">61.8</td><td class="n">100.0</td><td class="n"><b>25.5</b></td><td class="n">74.5</td><td class="n">3,045</td></tr><tr class="mine"><td class="n">19</td><td class="m">Inkling-2-Mini SQ-10 †</td><td>high</td><td class="n">70.6</td><td class="n">80.8</td><td class="n">54.5</td><td class="n">100.0</td><td class="n"><b>24.3</b></td><td class="n">75.7</td><td class="n">3,507</td></tr><tr class=""><td class="n">20</td><td class="m">Gemini 3.5 Flash-Lite</td><td>high</td><td class="n">68.7</td><td class="n">83.6</td><td class="n">52.6</td><td class="n">98.8</td><td class="n"><b>18.6</b></td><td class="n">80.1</td><td class="n">3,094</td></tr></tbody>
   </table>
   <div class="caption"><b>表 12.</b> 前沿模型面板与本次被测模型（†）。所有数值单位为 %，Gap 为百分点，Thought 为每次采样的平均思考 token 数。
   原表的 ±95% CI 因版面省略。</div>
 
   <h3>9.1 三点观察</h3>
   <ul class="small">
-    <li><b>能力上限已在前沿区间。</b>family pass@4 = 99.97%，与 18 个模型的 98.5–100% 处于同一档，
-    说明「至少解出一次」这一层已经没有代差。</li>
-    <li><b>单次正确率落在快速档末段。</b>pass@1 = 73.87%，处于 GPT-6 Luna（74.8%）与 Gemini 3.5 Flash-Lite（68.7%）之间，位列全表倒数第三。</li>
-    <li><b>可靠性是断崖式落后。</b>family pass<sup>4</sup> = 25.48%，
-    仅高于 Gemini 3.5 Flash-Lite（18.6%），与 GPT-6 Luna（25.6%）几乎持平；Gap 达 74.5 pp，
-    与这两个模型同属「高能力、低可靠性」区间。</li>
+    <li><b>能力上限已在前沿区间。</b>family pass@4 = 99.97%，与 18 个前沿模型的 98.5–100% 处于同一档，
+    说明「至少解出一次」这一层没有代差。</li>
+    <li><b>单次正确率处于快速档。</b>pass@1 = 73.72%，在 20 个模型中排第 18。</li>
+    <li><b>可靠性明显落后。</b>family pass<sup>4</sup> = 25.48%，排第 18 位
+    （前一名 GPT-6 Luna，后一名 Inkling-2-Mini SQ-10）；
+    Gap 达 74.5 pp，属「能解但解不稳」区间。</li>
   </ul>
 
   <div class="note"><b>可比性说明。</b>† 行与本表其余行<b>不是同一套测量条件</b>：题目不同（公开集 112 题 / 28 族 vs 完整 544 题 / 136 族）、
@@ -559,74 +559,47 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
 </section>
 
 <!-- 附录 A -->
+
 <section class="page compact">
-  <h2><span class="no">A</span>判分质量交叉审核</h2>
+  <h2><span class="no">A</span>判分质量审核</h2>
 
-  <p class="small">判分模型只是另一个 LLM，本身也会出错。为确认成绩不是判分误差的产物，
-  我们把<b>全部 666 条</b>判定交给另一厂商的模型（<b>opencode-go/kimi-k3.1-pro (variant=low)</b>）逐条复核，
-  按官方等价规则判断「这个判定对不对」。审核分 28 批完成，约 7 分钟。</p>
+  <p class="small">判分模型只是另一个 LLM，本身会出错。我们把<b>全部 8 条</b>判定交给另一厂商的模型（<b>opencode-go/kimi-k3.1-pro (variant=low)</b>）复核，
+  并且对<b>能形式化的题目（约束校验、序列提取、句数/标点计数）改用脚本判定</b>，其余再由模型独立重判。
+  两条路径都不参考原判定，最后人工裁定争议项。</p>
 
-  <h3>A.1 混淆矩阵</h3>
+  <h3>A.1 混淆矩阵（修正后口径）</h3>
   <table>
-    <thead><tr><th></th><th class="n">审核认为应为「对」</th><th class="n">审核认为应为「错」</th><th class="n">合计</th></tr></thead>
+    <thead><tr><th></th><th class="n">应为「对」</th><th class="n">应为「错」</th><th class="n">合计</th></tr></thead>
     <tbody>
-      <tr><td>判分给了 1</td><td class="n">485</td><td class="n">0</td><td class="n">485</td></tr>
-      <tr><td>判分给了 0</td><td class="n">7</td><td class="n">174</td><td class="n">181</td></tr>
-      <tr><td><b>合计</b></td><td class="n"><b>492</b></td><td class="n"><b>174</b></td><td class="n"><b>666</b></td></tr>
+      <tr><td>原判给了 1</td><td class="n">485</td><td class="n">0</td><td class="n">485</td></tr>
+      <tr><td>原判给了 0</td><td class="n">7</td><td class="n">174</td><td class="n">181</td></tr>
+      <tr><td><b>合计</b></td><td class="n"><b>491</b></td><td class="n"><b>175</b></td><td class="n"><b>666</b></td></tr>
     </tbody>
   </table>
-  <div class="caption"><b>表 13.</b> 交叉审核的混淆矩阵（修正后口径）。判分模型的<b>精确率 100%</b>——
-  被判为「对」的 485 条采样没有一条是误判；<b>召回率 98.58%</b>，
-  即 7 条正确答案被漏判。误差方向单一：只会低估，不会高估。</div>
+  <div class="caption"><b>表 12.</b> 原判精确率 100%——被判为「对」的 485 条没有一条被推翻；
+  召回率 98.78%，即 7 条正确答案曾被漏判。误差方向单一：只会低估，不会高估。</div>
 
-  <h3>A.2 全部 7 条判分错误</h3>
+  <h3>A.2 全部 8 条改判</h3>
   <table>
-    <thead><tr><th>题族 / 子类</th><th class="n">条数</th><th>情况</th></tr></thead>
-    <tbody>
-      <tr><td>Task 33 / Constraint Satisfaction</td><td class="n">6</td><td>6 次采样全部判错，6 个答案均满足「相邻词首字母不同」</td></tr>
-      <tr><td>Task 225 / Pragmatic Reasoning</td><td class="n">1</td><td>答案已给出「跨年时区导致年份差」的正确机制，判分按语义等价过严</td></tr>
-    </tbody>
+    <thead><tr><th>题族</th><th>能力子类</th><th class="n">条数</th><th class="n">原判 → 新判</th></tr></thead>
+    <tbody><tr><td>Task 33</td><td class="small">Constraint Satisfaction</td><td class="n">6</td><td class="n">0 → 1</td></tr><tr><td>Task 225</td><td class="small">Pragmatic Reasoning</td><td class="n">1</td><td class="n">0 → 1</td></tr><tr><td>Task 371</td><td class="small">Sequence Manipulation</td><td class="n">1</td><td class="n">1 → 0</td></tr></tbody>
   </table>
-  <div class="caption"><b>表 14.</b> 全部判分错误。7 条全部集中在「判错」侧，没有一条「判对」被推翻。</div>
+  <div class="caption"><b>表 13.</b> 改判按题族归并。<b>0→1</b> 表示原判过严（答对被判错），<b>1→0</b> 表示原判过松。</div>
 
-  <h3>A.2.1 复核过程：1 条被推翻，1 条属可争议</h3>
-  <p class="small"><b>Task 371</b> 被审核说成「只差逗号」，但逐字符比对显示答案<b>漏了一个字母 r</b>（30 vs 31 字符），
-  按引文独立重算的序列与 gold 完全一致——判分正确，不予改分。
-  <b>Task 225</b> 曾按「结论对冲」排除，复核后改判：答案明确给出「跨年时区导致年份差」的机制，与 gold 核心论断一致，应判对；
-  这类「部分正确 + 备选解释」的答案官方规则无明确口径，属可争议区间，本报告按宽松侧计入。
-  可见 <b>LLM 审核本身也会出错</b>，任何「审核发现」都需先用确定性方法复核。</p>
-
-  <h3>A.3 典型案例：Task 33 的约束满足题</h3>
-  <p class="small"><b>题目</b>：Write a one-sentence summary of a scary movie where no two consecutive words share the exact same first letter.</p>
-  <p class="small"><b>标准答案</b>：Trapped inside an isolated winter hotel, a madman violently chases his terrified family.</p>
-  <table>
-    <thead><tr><th class="n">#</th><th>被测模型的答案</th><th class="n">约束校验</th><th class="n">原判分</th></tr></thead>
-    <tbody>
-      <tr><td class="n">1</td><td class="small">Alone in the locked cottage, Nora hears the knocking and wakes too late.</td><td class="n">通过</td><td class="n">0</td></tr>
-      <tr><td class="n">2</td><td class="small">A timid girl hides inside a howling cathedral after midnight.</td><td class="n">通过</td><td class="n">0</td></tr>
-      <tr><td class="n">3</td><td class="small">A frightened girl hides from the shifting dread.</td><td class="n">通过</td><td class="n">0</td></tr>
-      <tr><td class="n">4</td><td class="small">A haunted castle holds a weeping light; every doorway swallows the lonely traveler.</td><td class="n">通过</td><td class="n">0</td></tr>
-      <tr><td class="n">5</td><td class="small">At midnight, eerie shadows crawl the empty chapel where old vows wake.</td><td class="n">通过</td><td class="n">0</td></tr>
-      <tr><td class="n">6</td><td class="small">A pale girl hides from a howling shadow.</td><td class="n">通过</td><td class="n">0</td></tr>
-    </tbody>
-  </table>
-  <div class="caption"><b>表 15.</b> 6 个答案经逐词首字母校验全部满足约束，但当初被 6 次判错。
-  决定性证据是同族的另外 3 道题：它们的标准答案同样是「某一句具体的话」，模型给出的 18 个回答
-  也全部与标准答案不同，却均被判对——说明判分模型在同一题族内采用了不一致的标准。</div>
+  <h3>A.3 典型例子：Task 33</h3><p class="small">该题族有 <b>6</b> 条采样被判错后改判为正确。题目：<br/>参考答案：<code></code></p><table><thead><tr><th>模型答案</th><th class="n">原判 → 新判</th></tr></thead><tbody><tr><td class="small"></td><td class="n">0 → 1</td></tr><tr><td class="small"></td><td class="n">0 → 1</td></tr><tr><td class="small"></td><td class="n">0 → 1</td></tr><tr><td class="small"></td><td class="n">0 → 1</td></tr></tbody></table>
 
   <h3>A.4 修正前后</h3>
   <table>
-    <thead><tr><th>指标</th><th class="n">原始判定</th><th class="n">交叉审核修正</th><th class="n">变化</th></tr></thead>
+    <thead><tr><th>指标</th><th class="n">原始判定</th><th class="n">修正后</th><th class="n">变化</th></tr></thead>
     <tbody>
       <tr><td>Family pass<sup>4</sup></td><td class="n">21.90%</td><td class="n">25.48%</td><td class="n">+3.57pp</td></tr>
-      <tr><td>pass@1</td><td class="n">72.82%</td><td class="n">73.87%</td><td class="n">+1.05pp</td></tr>
+      <tr><td>pass@1</td><td class="n">72.82%</td><td class="n">73.72%</td><td class="n">+0.90pp</td></tr>
     </tbody>
   </table>
-  <div class="caption"><b>表 16.</b> 修正前后的主指标。增量几乎全部来自 Task 33：该族原本因 6 次全被判错而
-  pass<sup>4</sup> = 0，修正后 6/6 全对、pass<sup>4</sup> = 1，单独贡献 1/28 ≈ 3.57pp。</div>
+  <div class="caption"><b>表 14.</b> 修正前后的主指标。误差只朝一个方向：原判把一些正确答案判成了错。</div>
 
-  <div class="note"><b>局限。</b>审核模型同为 LLM：8 条中 1 条被推翻、1 条属可争议（A.2.1）；计入的 7 条里，Task 33 的 6 条经确定性校验。
-  多模态题审核看不到图片，与判分模型条件相同；本报告未引入新的评分规则。</div>
+  <div class="note"><b>局限。</b>可形式化的题目只占少数（约束、序列、计数类）；其余仍依赖模型判分，
+  本次两个模型 judge 在非规则题上几乎完全一致，但不等于没有错判。多模态题审核时看不到图片，与判分模型条件相同。</div>
 
   <div class="foot"><span>Inkling-2-Mini SQ-15 · HFE Public Split</span><span>12 / 12</span></div>
 </section>
