@@ -39,7 +39,7 @@
 
 性能：输出 2,411,687 token，37.5 tok/s，TTFT 15.3 s，延迟 均值 93 s / p95 227 s，模型阶段 17.3 小时。审核改判 8 条。
 
-### 3. Swift-IQ2 XS
+### 3. Qwen-3.8-Flash-Next Swift-IQ2-XS
 
 <https://baosongle.github.io/reports/swift-iq2-xs-hfe.html>
 
@@ -54,7 +54,7 @@
 
 ## 横向对比
 
-| | SQ-15 | SQ-10 | Swift-IQ2 XS |
+| | SQ-15 | SQ-10 | Qwen-3.8-Flash-Next Swift-IQ2-XS |
 |---|---|---|---|
 | Family pass⁴ | **25.48%** | 24.29% | 14.39% |
 | pass@1 | **73.72%** | 70.57% | 66.32% |
@@ -65,7 +65,7 @@
 | 模型阶段 | 16.2 h | 17.3 h | **9.3 h** |
 
 - SQ-15 与 SQ-10 的可靠性几乎相同（差 1.19pp，置信区间高度重叠），SQ-15 单次正确率高 3.15pp。
-- Swift-IQ2 XS 明显更快（TTFT 快 25 倍），但可靠性只有前两者的一半左右，Gap 高达 85.6pp——典型的「能解但解不稳」。
+- Qwen-3.8-Flash-Next Swift-IQ2-XS 明显更快（TTFT 快 25 倍），但可靠性只有前两者的一半左右，Gap 高达 85.6pp——典型的「能解但解不稳」。
 
 ## 目录结构
 
