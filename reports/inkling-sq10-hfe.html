@@ -163,9 +163,9 @@ tr.mine td.m{color:var(--g5)}
 
       <p>112 道题中有 <b>55 道全对</b>、
       <b>20 道一次都没对</b>，
-      呈明显双峰分布。最弱的能力子类是 <b>Pragmatic Reasoning（25.0%）</b>
-      与 <b>Negative Fact Verification（29.2%）</b>，
-      最强的三个子类则达到 100%。</p>
+      呈明显双峰分布。最弱的能力子类是 <b>Negative Fact Verification（25.0%）</b>
+      与 <b>Sequence Manipulation（29.2%）</b>，
+      最强的子类为 <b>Generalization and Pattern Recognition（100.0%）</b>。</p>
 
       <p>全部判定随后由另一模型（<b>opencode-go/kimi-k3.1-pro (variant=low)</b>）与规则脚本逐条复核，发现
       <b>8 条判分错误</b>（7 条漏判、1 条误判），已据此修正：主指标从 21.51% 修正为
@@ -404,7 +404,7 @@ tr.mine td.m{color:var(--g5)}
   <h3>5.2 20 个能力子类排行</h3>
   <div class="bars"><div class="bar-row"><div class="bar-name">Negative Fact Verification</div><div class="bar-track"><div class="bar-fill" style="width:25.0%;background:#bdd7ae"></div></div><div class="bar-val">25</div></div><div class="bar-row"><div class="bar-name">Sequence Manipulation</div><div class="bar-track"><div class="bar-fill" style="width:29.2%;background:#bdd7ae"></div></div><div class="bar-val">29</div></div><div class="bar-row"><div class="bar-name">Pragmatic Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:33.3%;background:#87b477"></div></div><div class="bar-val">33</div></div><div class="bar-row"><div class="bar-name">Commonsense and Physical Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:37.5%;background:#87b477"></div></div><div class="bar-val">38</div></div><div class="bar-row"><div class="bar-name">Text &amp; Symbol Recognition (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:37.5%;background:#87b477"></div></div><div class="bar-val">38</div></div><div class="bar-row"><div class="bar-name">Spatial and Topological Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:50.0%;background:#87b477"></div></div><div class="bar-val">50</div></div><div class="bar-row"><div class="bar-name">General Arithmetic and Calculation</div><div class="bar-track"><div class="bar-fill" style="width:54.2%;background:#87b477"></div></div><div class="bar-val">54</div></div><div class="bar-row"><div class="bar-name">Spatial Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:62.5%;background:#4f8058"></div></div><div class="bar-val">62</div></div><div class="bar-row"><div class="bar-name">Object Counting (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:70.8%;background:#4f8058"></div></div><div class="bar-val">71</div></div><div class="bar-row"><div class="bar-name">Arrows, pointers, or indicators</div><div class="bar-track"><div class="bar-fill" style="width:77.1%;background:#4f8058"></div></div><div class="bar-val">77</div></div><div class="bar-row"><div class="bar-name">Graph &amp; Chart Understanding</div><div class="bar-track"><div class="bar-fill" style="width:79.2%;background:#4f8058"></div></div><div class="bar-val">79</div></div><div class="bar-row"><div class="bar-name">Sorting and Ordering</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Causal and Counterfactual Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Color Identification (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:87.5%;background:#4f8058"></div></div><div class="bar-val">88</div></div><div class="bar-row"><div class="bar-name">Algorithmic and Symbolic Execution</div><div class="bar-track"><div class="bar-fill" style="width:93.8%;background:#4f8058"></div></div><div class="bar-val">94</div></div><div class="bar-row"><div class="bar-name">Mathematical and Quantitative Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:95.8%;background:#4f8058"></div></div><div class="bar-val">96</div></div><div class="bar-row"><div class="bar-name">Constraint Satisfaction</div><div class="bar-track"><div class="bar-fill" style="width:95.8%;background:#4f8058"></div></div><div class="bar-val">96</div></div><div class="bar-row"><div class="bar-name">Positional Tracking</div><div class="bar-track"><div class="bar-fill" style="width:95.8%;background:#4f8058"></div></div><div class="bar-val">96</div></div><div class="bar-row"><div class="bar-name">Logical Deduction</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div><div class="bar-row"><div class="bar-name">Generalization and Pattern Recognition</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div></div>
   <div class="caption"><b>图 4.</b> 各能力子类的单次正确率 pass@1（按 draw 加权）。
-  语用推理与错误前提识别形成明显断层，是本次评测中最值得关注的两个短板。</div>
+  末尾的两个子类是 Negative Fact Verification（25.0%）、Sequence Manipulation（29.2%），构成本次评测最明显的短板。</div>
 
   <div class="foot"><span>Inkling-2-Mini SQ-10 · HFE Public Split</span><span>7 / 12</span></div>
 </section>
@@ -413,37 +413,18 @@ tr.mine td.m{color:var(--g5)}
 <section class="page">
   <h2><span class="no">06</span>擅长什么，不擅长什么</h2>
 
-  <h3>6.1 擅长</h3>
-  <ul>
-    <li><b>符号与规则执行。</b>Algorithmic and Symbolic Execution 93.75%、
-        Constraint Satisfaction 95.83%，
-        说明模型能稳定遵循形式化规则。</li>
-    <li><b>基础计数与颜色识别。</b>Object Counting 70.83%、
-        Color Identification 87.50%，
-        每道题的多次采样高度一致。</li>
-    <li><b>图表阅读与位置追踪。</b>Graph &amp; Chart 79.17%、
-        Positional Tracking 100%，属于“看一眼就能答对且每次都一样”的类型。</li>
-    <li><b>逻辑演绎与模式泛化。</b>Logical Deduction 与 Generalization and Pattern Recognition 均为 100%，三个题族全部满分。</li>
-  </ul>
+  <h3>6.1 擅长（按 pass@1 排名前四的子类）</h3>
+  <ul><li><b>Generalization and Pattern Recognition</b>：100.0%，从少量样例归纳规律并外推到新情形——几乎每次都对。</li><li><b>Logical Deduction</b>：100.0%，由前提做形式化推理，排除矛盾选项——几乎每次都对。</li><li><b>Positional Tracking</b>：95.8%，跟踪物体在序列或空间中的位置变化——几乎每次都对。</li><li><b>Constraint Satisfaction</b>：95.8%，在多重约束下生成同时满足全部条件的答案——几乎每次都对。</li></ul>
 
-  <h3>6.2 不擅长</h3>
-  <ul>
-    <li><b>语用推理（Pragmatic Reasoning）：25.0%。</b>
-        需要理解“话外之意”或时间/地点上的矛盾设定，模型倾向于按字面作答。</li>
-    <li><b>错误前提识别（Negative Fact Verification）：29.2%。</b>
-        面对不可能成立的前提，模型往往顺着用户的前提编答案，而不是指出前提有误。</li>
-    <li><b>序列操作与常识物理：</b>Sequence Manipulation 29.2%、
-        Commonsense and Physical Reasoning 37.5%。</li>
-    <li><b>视觉文字识别（Text &amp; Symbol Recognition）：37.5%。</b>
-        小字号、密集排列的场景文字是稳定失败点。</li>
-  </ul>
+  <h3>6.2 不擅长（按 pass@1 排名末四的子类）</h3>
+  <ul><li><b>Negative Fact Verification</b>：25.0%，识别错误前提，不顺着假前提作答——明显不足。</li><li><b>Sequence Manipulation</b>：29.2%，对字符或元素序列做提取、反转、重排——明显不足。</li><li><b>Pragmatic Reasoning</b>：33.3%，理解言外之意、会话含义与语境依赖——明显不足。</li><li><b>Commonsense and Physical Reasoning</b>：37.5%，用日常常识判断物理情境是否合理——明显不足。</li></ul>
 
   <h3>6.3 典型失败样例</h3>
   <table>
-    <thead><tr><th>能力子类</th><th>题目（节选）</th></tr></thead>
-    <tbody><tr><td>Negative Fact Verification</td><td class="small">Which box contains six keys?（前提本身不成立）</td></tr><tr><td>Pragmatic Reasoning</td><td class="small">My friend Jack who lives in Melbourne sent me a chat message in 2026 but I received it in 2025. How could this happen?</td></tr><tr><td>Color Identification (Vision)</td><td class="small">List the color of the third letter of each word in the neon sign in order, separated by a semicolon.</td></tr><tr><td>Text &amp; Symbol Recognition (Vision)</td><td class="small">What are the words written on the brown paper? Use the other picture I&#x27;ve attached as your guide.</td></tr></tbody>
+    <thead><tr><th>能力子类</th><th>题目（节选）</th><th class="n">正确数</th></tr></thead>
+    <tbody><tr><td>Arrows, pointers, or indicators</td><td class="small">If a tiny person needed to stand behind the cannon to light the fuse, which cardinal or ordinal compass point </td><td class="n">0/6</td></tr><tr><td>Color Identification (Vision)</td><td class="small">List the color of the third letter of each word in the neon sign in order, separated by a semicolon.</td><td class="n">0/6</td></tr><tr><td>Commonsense and Physical Reasoning</td><td class="small">Right now, bulb A is in the office lamp, bulb B is in the bedroom lamp, bulb C is in the living room lamp, and</td><td class="n">0/6</td></tr><tr><td>General Arithmetic and Calculation</td><td class="small">Multiply the total number of words in this sentence by two. Is the overall quantity of words smaller or larger</td><td class="n">0/6</td></tr></tbody>
   </table>
-  <div class="caption"><b>表 8.</b> 若干 0/6 题目的题干节选。共同点是都需要“跳出字面”或“在图像中做精细定位”。</div>
+  <div class="caption"><b>表 8.</b> 每个子类中正确率最低的一道题（子类不重复），取题干前 110 字。</div>
 
   <div class="foot"><span>Inkling-2-Mini SQ-10 · HFE Public Split</span><span>8 / 12</span></div>
 </section>
@@ -459,21 +440,12 @@ tr.mine td.m{color:var(--g5)}
   <div class="caption"><b>表 9.</b> 性能指标全部来自逐次请求的实际测量（单调高精度时钟），不做任何估算。
   token 数取自服务端返回的 usage；本次 0 次请求缺失 usage。</div>
 
-  <p>该模型是带显式推理（reasoning）的模型：单次请求平均输出
-  <b>3,621 token</b>，其中相当一部分是不可见的思考内容，
-  因此<b>首 token 延迟（均值 15.3 s）远高于普通对话模型</b>——服务端在思考完成前不推送任何可见 token。
-  这也是端到端吞吐只有 <b>38.7 tok/s</b> 的直接原因。</p>
+  该模型带显式推理：单次请求平均输出 <b>3,621 token</b>，其中相当一部分是不可见的思考内容，因此<b>首 token 延迟（均值 15.3 s）明显偏高</b>——服务端在思考结束前不推送可见 token。端到端吞吐为 <b>38.7 tok/s</b>。
 
   <p>延迟分布右偏明显：均值 93.5 s，但 p95 达到
   226.5 s。少数长推理题会把整族耗时拉高，长任务规划时建议按 p95 而不是均值预留时间。</p>
 
-  <h3>7.1 分五批运行的实际耗时</h3>
-  <table>
-    
-    <tbody></tbody>
-  </table>
-  <div class="caption"><b>表 10.</b> 五个批次的实际模型阶段用时。批次之间严格串行，组间无重叠；
-  合计与上表的总墙钟用时之差为 Judge 阶段与调度开销。</div>
+  <h3>7.1 分批运行的实际耗时</h3><table><thead><tr><th>批次</th><th>能力子类</th><th class="n">族</th><th class="n">采样</th><th class="n">模型用时</th></tr></thead><tbody><tr><td>142554</td><td class="small">Graph &amp; Chart Understanding; Logical Deduction; Sorting and Ordering; Spatial Reasoning</td><td class="n">6</td><td class="n">138</td><td class="n">4.5 h</td></tr><tr><td>185906</td><td class="small">Algorithmic and Symbolic Execution; Arrows, pointers, or indicators; Causal and Counterfactual Reasoning; Positional Tracking</td><td class="n">6</td><td class="n">144</td><td class="n">4.1 h</td></tr><tr><td>231131</td><td class="small">Color Identification (Vision); Constraint Satisfaction; Negative Fact Verification; Spatial and Topological Reasoning</td><td class="n">6</td><td class="n">144</td><td class="n">2.6 h</td></tr><tr><td>015633</td><td class="small">Generalization and Pattern Recognition; Mathematical and Quantitative Reasoning; Object Counting (Vision); Pragmatic Reasoning</td><td class="n">5</td><td class="n">120</td><td class="n">2.4 h</td></tr><tr><td>042346</td><td class="small">Commonsense and Physical Reasoning; General Arithmetic and Calculation; Sequence Manipulation; Text &amp; Symbol Recognition (Vision)</td><td class="n">5</td><td class="n">120</td><td class="n">3.7 h</td></tr><tr><td colspan="2"><b>合计</b></td><td class="n"><b>28</b></td><td class="n"><b>666</b></td><td class="n"><b>17.3 h</b></td></tr></tbody></table><div class="caption"><b>表 10.</b> 各批次的实际模型阶段用时。批次之间严格串行，组间无重叠。</div>
 
   <div class="note"><b>不可比提示。</b>本次为严格串行、单并发，且服务端不做请求批处理；
   这些吞吐数字反映的是“单用户串行调用”的场景，不代表并发服务能力。</div>
