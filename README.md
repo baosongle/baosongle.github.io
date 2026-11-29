@@ -4,73 +4,88 @@
 
 站点首页：<https://baosongle.github.io/>
 
-## 报告
+## 评测方法（三份报告一致）
 
-两份报告使用同一套方法：HFE 公开集 112 题 / 28 题族，每题独立采样 6 次，
-判分用官方 `LME_JUDGE_TEMPLATE`（OpenCode Go / DeepSeek V4.1 Flash），
-再经规则脚本与 Kimi K3.1 Pro 双重复核，人工裁定争议项。
+- **数据**：HFE 公开集 112 题 / 28 题族 / 20 个能力子类，每题独立采样 6 次
+- **判分**：官方 `LME_JUDGE_TEMPLATE`，OpenCode Go / DeepSeek V4.1 Flash（非官方 judge）
+- **复核**：能形式化的题目（约束校验、序列提取、句数标点）用脚本判定，其余由 Kimi K3.1 Pro 独立重判，人工裁定争议项
+- **口径**：非官方判定，不可与 Kaggle 官方榜单直接比较
+
+## 三份报告
 
 ### 1. Inkling-2-Mini SQ-15
 
-- **在线地址**：<https://baosongle.github.io/reports/inkling-sq15-hfe.html>
-- **核心结果**：
+<https://baosongle.github.io/reports/inkling-sq15-hfe.html>
 
-  | 指标 | 修正后 | 原始判定 |
-  |---|---|---|
-  | Family pass⁴（可靠性下限） | **25.48%** | 21.90% |
-  | pass@1 | **73.72%** | 72.82% |
-  | Family pass@4（能力上限） | **99.97%** | 99.89% |
-  | Reliability Gap | **74.49pp** | 77.99pp |
+| 指标 | 修正后 | 原始判定 |
+|---|---|---|
+| Family pass⁴ | **25.48%** | 21.90% |
+| pass@1 | **73.72%** | 72.82% |
+| Family pass@4 | **99.97%** | 99.89% |
+| Reliability Gap | **74.49pp** | 77.99pp |
 
-- **性能**：输出 2,085,621 token，35.4 tok/s，TTFT 均值 15.3 s，单请求延迟 均值 87 s / p95 232 s，模型阶段 16.2 小时
-- **判分审核**：8 条改判（7 条漏判、1 条误判）
+性能：输出 2,085,621 token，35.4 tok/s，TTFT 15.3 s，延迟 均值 87 s / p95 232 s，模型阶段 16.2 小时。审核改判 8 条。
 
 ### 2. Inkling-2-Mini SQ-10
 
-- **在线地址**：<https://baosongle.github.io/reports/inkling-sq10-hfe.html>
-- **核心结果**：
+<https://baosongle.github.io/reports/inkling-sq10-hfe.html>
 
-  | 指标 | 修正后 | 原始判定 |
-  |---|---|---|
-  | Family pass⁴（可靠性下限） | **24.29%** | 21.51% |
-  | pass@1 | **70.57%** | 69.67% |
-  | Family pass@4（能力上限） | **100.00%** | 99.89% |
-  | Reliability Gap | **75.71pp** | 78.49pp |
-
-- **性能**：输出 2,411,687 token，37.5 tok/s，TTFT 均值 15.3 s，单请求延迟 均值 93 s / p95 227 s，模型阶段 17.3 小时
-- **判分审核**：8 条改判（7 条漏判、1 条误判）
-
-### 两个模型的对比
-
-| | SQ-15 | SQ-10 |
+| 指标 | 修正后 | 原始判定 |
 |---|---|---|
-| Family pass⁴ | 25.48% | 24.29% |
-| pass@1 | 73.72% | 70.57% |
-| Family pass@4 | 99.97% | 100.00% |
-| Reliability Gap | 74.49pp | 75.71pp |
-| 每族满分 | 6 / 28 | 6 / 28 |
+| Family pass⁴ | **24.29%** | 21.51% |
+| pass@1 | **70.57%** | 69.67% |
+| Family pass@4 | **100.00%** | 99.89% |
+| Reliability Gap | **75.71pp** | 78.49pp |
 
-主指标仅差 1.19pp，置信区间高度重叠——在 112 题公开集上两者可靠性无法区分；
-SQ-15 的单次正确率高 3.15pp，说明它每次作答更准，但没能多拿下整族。
+性能：输出 2,411,687 token，37.5 tok/s，TTFT 15.3 s，延迟 均值 93 s / p95 227 s，模型阶段 17.3 小时。审核改判 8 条。
+
+### 3. Swift-IQ2 XS
+
+<https://baosongle.github.io/reports/swift-iq2-xs-hfe.html>
+
+| 指标 | 修正后 | 原始判定 |
+|---|---|---|
+| Family pass⁴ | **14.39%** | 12.41% |
+| pass@1 | **66.32%** | 65.26% |
+| Family pass@4 | **99.98%** | 99.98% |
+| Reliability Gap | **85.60pp** | 87.58pp |
+
+性能：输出 1,994,125 token，**60.9 tok/s**，**TTFT 0.6 s**，延迟 均值 49 s / p95 186 s，模型阶段 9.3 小时。审核改判 9 条。
+
+## 横向对比
+
+| | SQ-15 | SQ-10 | Swift-IQ2 XS |
+|---|---|---|---|
+| Family pass⁴ | **25.48%** | 24.29% | 14.39% |
+| pass@1 | **73.72%** | 70.57% | 66.32% |
+| Family pass@4 | 99.97% | **100.00%** | 99.98% |
+| Reliability Gap | **74.49pp** | 75.71pp | 85.60pp |
+| 吞吐 | 35.4 tok/s | 37.5 tok/s | **60.9** |
+| TTFT | 15.3 s | 15.3 s | **0.6 s** |
+| 模型阶段 | 16.2 h | 17.3 h | **9.3 h** |
+
+- SQ-15 与 SQ-10 的可靠性几乎相同（差 1.19pp，置信区间高度重叠），SQ-15 单次正确率高 3.15pp。
+- Swift-IQ2 XS 明显更快（TTFT 快 25 倍），但可靠性只有前两者的一半左右，Gap 高达 85.6pp——典型的「能解但解不稳」。
 
 ## 目录结构
 
 ```text
 .
-├── index.html                      # 站点首页：两张报告卡 + 前沿模型对比表
-├── .nojekyll                       # 关闭 Jekyll，按静态文件原样发布
+├── index.html                      # 首页：三张报告卡 + 21 行前沿模型对比表
+├── .nojekyll
 └── reports/
-    ├── inkling-sq15-hfe.html       # SQ-15 技术报告（12 页）
-    └── inkling-sq10-hfe.html       # SQ-10 技术报告（12 页）
+    ├── inkling-sq15-hfe.html
+    ├── inkling-sq10-hfe.html
+    └── swift-iq2-xs-hfe.html
 ```
 
 ## 与前沿模型的对比
 
-首页与两份报告的 §09 都收录了 HFE 技术报告表 4（18 个前沿与快速模型，544 题 / 136 题族），
-并把本次两个模型插入同一张表、按 family pass⁴ 排序、绿色高亮。
+首页与三份报告的 §09 都收录 HFE 技术报告表 4（18 个前沿与快速模型，544 题 / 136 题族），
+并把本地三个模型插入同一张表、按 family pass⁴ 排序、绿色高亮。
 
-**注意**：官方面板使用完整私有集与 Gemini 3.1 Pro 判分，本次是公开集 112 题 + 非官方 judge，
-口径不同，该表只用于量级定位，不能当作榜单排名。
+官方面板使用完整私有集与 Gemini 3.1 Pro 判分，本次是公开集 112 题 + 非官方 judge + 交叉审核，
+口径不同，该表只用于量级定位，**不能当作榜单排名**。
 
 ## 本地预览
 
@@ -78,7 +93,6 @@ SQ-15 的单次正确率高 3.15pp，说明它每次作答更准，但没能多�
 
 ```powershell
 python -m http.server 8000
-# 浏览器访问 http://127.0.0.1:8000/
 ```
 
 ## 发布方式

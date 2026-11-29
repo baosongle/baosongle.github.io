@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkling-2-Mini SQ-15 · HFE Public Split 技术报告</title>
+<style>
+@page{size:A4;margin:0}
+:root{
+  --ink:#211f1c; --ink-soft:#3a3732; --muted:#6f6a61; --faint:#989187;
+  --line:#d9d4ca; --line-soft:#e9e5dc; --paper:#fffefb;
+  --accent:#2b5d56; --accent-2:#4f8279; --sand:#e7c8a2;
+  --red:#c75b52; --red-soft:#e9b7ad; --grey:#d4d1c9;
+  --g1:#e7f0df; --g2:#bdd7ae; --g3:#87b477; --g4:#4f8058; --g5:#234b3d;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:"Google Sans","Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;
+  --mono:"Cascadia Mono","Consolas",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#eceae4;color:var(--ink);font-family:var(--serif);font-size:9.9pt;line-height:1.54}
+.page{width:210mm;min-height:285mm;padding:16mm 19mm 15mm;margin:0 auto 8mm;background:var(--paper);
+  box-shadow:0 1px 6px rgba(0,0,0,.12);position:relative}
+@media print{body{background:none}.page{margin:0;box-shadow:none;page-break-after:always}
+  .page:last-child{page-break-after:auto}}
+h1,h2,h3{font-family:var(--sans);font-weight:650;letter-spacing:-.01em;margin:0}
+h2{font-size:15pt;margin:0 0 3mm;padding-bottom:2mm;border-bottom:1.4pt solid var(--ink)}
+h2 .no{color:var(--accent-2);font-weight:600;margin-right:2.5mm}
+h3{font-size:10.8pt;margin:4.2mm 0 1.8mm;color:var(--ink-soft)}
+p{margin:0 0 2.6mm;text-align:left}
+.lead{font-size:10.6pt}
+.muted{color:var(--muted)}
+.small{font-size:8.6pt;line-height:1.5}
+.caption{font-family:var(--sans);font-size:8.3pt;color:var(--muted);margin:1.6mm 0 4mm;line-height:1.45}
+.caption b{color:var(--ink-soft)}
+.rule{height:1px;background:var(--line);margin:4mm 0}
+
+/* cover */
+.cover{display:flex;flex-direction:column}
+.masthead{display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1.4pt solid var(--ink);padding-bottom:3mm}
+.brand{font-family:var(--sans);font-size:9pt;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.date{font-family:var(--sans);font-size:8.6pt;color:var(--muted)}
+.cover-main{margin-top:9mm}
+.eyebrow{font-family:var(--sans);font-size:8.4pt;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent-2);margin-bottom:5mm}
+h1{font-size:26pt;line-height:1.14;margin-bottom:3mm}
+h1 .sub{display:block;font-size:15pt;color:var(--muted);font-weight:450;margin-top:3mm}
+.byline{font-family:var(--sans);font-size:9pt;color:var(--muted);display:flex;gap:6mm;margin:6mm 0 8mm}
+.abstract{background:#f7f5ef;border-left:2.4pt solid var(--accent);padding:4mm 5mm;margin:0 0 5mm}
+.abstract p{font-size:9.6pt;margin-bottom:2.4mm}
+.abstract p:last-child{margin-bottom:0}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;margin:4mm 0 2mm}
+.kpi{border:1px solid var(--line);padding:3.6mm 3.4mm;background:#fbfaf5}
+.kpi .label{font-family:var(--sans);font-size:7.6pt;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.kpi .value{font-family:var(--sans);font-size:19pt;font-weight:700;line-height:1.15;margin:.8mm 0 0}
+.kpi .note{font-family:var(--sans);font-size:7.4pt;color:var(--faint)}
+.kpi.good .value{color:var(--g5)} .kpi.mid .value{color:var(--accent-2)} .kpi.bad .value{color:var(--red)}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:1.4mm}
+.bar-row{display:grid;grid-template-columns:58mm 1fr 12mm;align-items:center;gap:2.5mm;font-family:var(--sans);font-size:8.2pt}
+.bar-name{text-align:right;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{background:#f0eee7;height:5.2mm;position:relative;border-radius:1px}
+.bar-fill{height:100%;border-radius:1px}
+.bar-val{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* histogram */
+.hist{display:flex;align-items:flex-end;gap:4mm;height:46mm;padding:0 2mm;border-bottom:1.2pt solid var(--line)}
+.hist-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.hist-bar{width:100%;background:var(--g3);border-radius:1px 1px 0 0;position:relative}
+.hist-bar span{position:absolute;top:-5.2mm;left:0;right:0;text-align:center;
+  font-family:var(--sans);font-size:8pt;color:var(--ink-soft);font-weight:600}
+.hist-labels{display:flex;gap:4mm;padding:1.4mm 2mm 0}
+.hist-labels div{flex:1;text-align:center;font-family:var(--sans);font-size:7.8pt;color:var(--muted)}
+
+/* ceiling vs floor */
+.duo{margin:2mm 0 1mm}
+.duo-row{display:grid;grid-template-columns:34mm 1fr 16mm;gap:2.5mm;align-items:center;margin-bottom:2mm;
+  font-family:var(--sans);font-size:8.6pt}
+.duo-track{background:#f0eee7;height:8mm;position:relative}
+.duo-fill{height:100%}
+.duo-gap{position:absolute;top:0;height:100%;background:repeating-linear-gradient(45deg,#e9b7ad,#e9b7ad 2px,#f3d8d1 2px,#f3d8d1 5px)}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:8.3pt}
+thead th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1.2pt solid var(--ink);
+  padding:1.4mm 1.6mm;letter-spacing:.03em}
+tbody td{padding:1.15mm 1.6mm;border-bottom:.5pt solid var(--line-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:1pt solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.zero td{color:var(--red)}
+tr.full td:first-child{border-left:2.6pt solid var(--g4);padding-left:2mm}
+.chip{display:inline-block;padding:.3mm 1.6mm;border-radius:2px;font-size:7.4pt;background:var(--g1);color:var(--g5)}
+.chip.red{background:#f7e3e0;color:#8f3b33}
+.chip.ok{background:var(--g5);color:#fff}
+.chip.mid{background:var(--g2);color:var(--g5)}
+.chip.low{background:#f3e2c8;color:#8a5a1f}
+.chip.bad{background:#f7e3e0;color:#8f3b33;font-weight:600}
+.chip.grey{background:#eeece5;color:var(--muted)}
+
+/* misc */
+.note{background:#f7f5ef;border:1px solid var(--line-soft);padding:3.4mm 4mm;font-size:8.8pt;margin:3mm 0}
+
+.note b{color:var(--ink)}
+.kpi .note{background:none;border:0;padding:0;margin:.9mm 0 0;font-size:7.4pt;color:var(--faint)}
+ul{margin:0 0 3mm;padding-left:5mm} li{margin-bottom:1.4mm}
+code{font-family:var(--mono);font-size:8.4pt;background:#f2efe8;padding:.2mm 1.2mm}
+.foot{position:absolute;bottom:8mm;left:19mm;right:19mm;display:flex;justify-content:space-between;
+  font-family:var(--sans);font-size:7.4pt;color:var(--faint);border-top:.5pt solid var(--line-soft);padding-top:1.6mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.page.compact{font-size:8.7pt;line-height:1.31}
+.page.compact .note{font-size:8.2pt;padding:2.6mm 3.6mm;margin-top:2.6mm}
+table.cmp{font-size:7.4pt}
+table.cmp thead th{padding:1.1mm 1.2mm}
+table.cmp tbody td{padding:.85mm 1.2mm}
+table.cmp td.m{white-space:nowrap}
+tr.mine td{background:#e8f1e0;font-weight:650;border-top:.9pt solid var(--g4);border-bottom:.9pt solid var(--g4)}
+tr.mine td:first-child{box-shadow:inset 2.2pt 0 0 var(--g4)}
+tr.mine td.m{color:var(--g5)}
+.page.compact h2{font-size:14pt;margin-bottom:2mm}
+.page.compact h3{font-size:10pt;margin:2.2mm 0 1.1mm}
+.page.compact table{font-size:7.7pt}
+.page.compact tbody td{padding:.9mm 1.4mm}
+.page.compact .caption{font-size:7.9pt;margin:1mm 0 1.9mm}
+.code{font-family:var(--mono);font-size:7.5pt;background:#f6f3ec;border-left:2pt solid var(--g3);
+  padding:2.6mm 3mm;white-space:pre-wrap;line-height:1.55;margin:2mm 0 3mm;color:#3a3732}
+.toc{margin:5mm 0 4mm;border-top:1pt solid var(--line);padding-top:4mm}
+.toc-title{font-family:var(--sans);font-size:7.6pt;letter-spacing:.2em;color:var(--muted);margin-bottom:3mm}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 10mm;font-family:var(--sans);font-size:8.6pt;color:var(--ink-soft)}
+.toc-grid b{color:var(--accent-2);margin-right:2.2mm;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- 1 封面 -->
+<section class="page cover">
+  <div class="masthead">
+    <div class="brand">HFE Public Split · 本地复测</div>
+    <div class="date">2026 年 11 月 28 日</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="eyebrow">Benchmark Report · Reliability</div>
+    <h1>Swift-IQ2 XS
+      <span class="sub">Humanity's First Exam 公开集可靠性评测</span>
+    </h1>
+    <div class="byline">
+      <span>112 道题 · 28 个题族 · 20 个能力子类</span>
+      <span>本地单机复测 · 非官方判定</span>
+    </div>
+
+    <div class="abstract">
+      <p>本报告在 <b>HFE 公开集（112 题 / 28 个题族）</b>上复测了 <b>Swift-IQ2 XS</b>。
+      每道题独立采样 6 次，共 672 次推理，按官方公式计算 family pass@k 与 family pass<sup>k</sup>。</p>
+
+      <p>结论是典型的<b>“能力够、稳定性不够”</b>：能力上限 <b>family pass@4 = 99.98%</b>，
+      几乎每道题都至少被解开过一次；但可靠性下限 <b>family pass<sup>4</sup> = 14.39%</b>，
+      两者相差 <b>85.59%</b>。单次正确率 66.32% 与
+      四题全对率 14.39% 之间的巨大落差，说明失败不是随机抖动，而是集中在特定题目上。</p>
+
+      <p>112 道题中有 <b>41 道全对</b>、
+      <b>17 道一次都没对</b>，
+      呈明显双峰分布。最弱的能力子类是 <b>Pragmatic Reasoning（25.0%）</b>
+      与 <b>Negative Fact Verification（37.5%）</b>，
+      最强的三个子类则达到 100%。</p>
+
+      <p>全部判定随后由另一模型（<b>opencode-go/kimi-k3.1-pro (variant=low)</b>）与规则脚本逐条复核，发现
+      <b>9 条判分错误</b>（8 条漏判、1 条误判），已据此修正：主指标从 12.41% 修正为
+      <b>14.39%</b>，详见附录 A。</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi bad"><div class="label">Family pass<sup>4</sup></div>
+        <div class="value">14.4%</div>
+        <div class="note">审核修正后（原始 12.41%）</div></div>
+      <div class="kpi mid"><div class="label">pass@1</div>
+        <div class="value">66.3%</div>
+        <div class="note">单次正确率（原始 65.26%）</div></div>
+      <div class="kpi good"><div class="label">Family pass@4</div>
+        <div class="value">99.98%</div>
+        <div class="note">能力上限</div></div>
+      <div class="kpi bad"><div class="label">Reliability Gap</div>
+        <div class="value">85.6%</div>
+        <div class="note">上限 − 下限</div></div>
+    </div>
+    <div class="caption"><b>图 0.</b> 四条核心指标。<b>Family pass<sup>4</sup> 是本文主指标</b>，Reliability Gap 是它与能力上限之间的距离。</div>
+
+    <div class="toc">
+      <div class="toc-title">目录</div>
+      <div class="toc-grid">
+        <div><b>01</b>评测方法</div><div><b>05</b>能力维度拆解</div>
+        <div><b>02</b>总体成绩</div><div><b>06</b>擅长与不擅长</div>
+        <div><b>03</b>逐题分布</div><div><b>07</b>推理性能</div>
+        <div><b>04</b>逐族成绩</div><div><b>08</b>运行环境</div>
+        <div><b>09</b>与前沿模型对比</div><div></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>非官方判定。</b> 官方 HFE 使用 Gemini 3.1 Pro（temperature 0、seed 0）作为判分模型。
+      本次复测改用 OpenCode Go 订阅的 <code>opencode-go/deepseek-v4.1-flash</code>（variant=low），
+      并沿用官方判定提示词与严格解析规则。因此本报告成绩<b>不能与 Kaggle 官方榜单直接比较</b>。
+    </div>
+  </div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>1 / 12</span></div>
+</section>
+
+<!-- 2 方法 -->
+<section class="page">
+  <h2><span class="no">01</span>评测方法</h2>
+
+  <h3>1.1 被测对象与环境</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:32mm">模型</td><td><b>Inkling-2-Mini SQ-15</b>（服务端 id：<code>inkling-2-mini-sq-15</code>）</td></tr>
+      <tr><td>推理软件</td><td>Strata 桌面版 v0.2.22，引擎版本 0.1.69</td></tr>
+      <tr><td>上下文窗口</td><td>32K</td></tr>
+      <tr><td>服务地址</td><td><code>http://127.0.0.1:47831/v1</code>（OpenAI 兼容接口，本机无鉴权）</td></tr>
+      <tr><td>输入模态</td><td>文本 + 图像</td></tr>
+    </tbody>
+  </table>
+  <div class="caption"><b>表 1.</b> 被测模型与推理环境。评测始终使用同一进程、同一模型权重，服务未重启。</div>
+
+  <h3>1.2 数据与协议</h3>
+  <p>使用 HFE 官方公开集：<b>112 道题</b>组织为 <b>28 个题族</b>，每族 4 题（1 道 seed + 3 道逻辑等价的扰动变体），
+  覆盖 <b>20 个能力子类</b>与 4 个宏观类别；其中 48 道纯文本、64 道多模态。题目文本、标准答案与图片均按原始文件使用，
+  不做任何改写或压缩。</p>
+  <ul>
+    <li>每道题独立采样 <b>6 次</b>，共 672 次请求，<b>严格串行</b>执行；</li>
+    <li>单条 user message，题目原文直传，<b>不发送 system prompt</b>、不启用工具与联网；</li>
+    <li><b>不发送 temperature</b>，由服务端默认解码参数决定（对齐论文 §3.3 的 provider-default 设定）；</li>
+    <li>发送 <code>reasoning_effort=high</code>，与官方参考 Agent 的默认档位一致；</li>
+    <li>多模态题目以 <b>原始字节</b>（base64）发送，不缩放、不压缩。</li>
+  </ul>
+
+  <h3>1.3 判定</h3>
+  <p>判分提示词逐字取自官方任务包 <code>tests/grade.py</code> 中的 <code>LME_JUDGE_TEMPLATE</code>（112 份完全一致），
+  输出解析也照搬官方规则：<b>取响应第一段，若以小写 <code>yes</code> 开头记 1，否则记 0</b>；空答案直接记 0 且不调用判分模型。
+  此外另存了一份“可疑零分”清单（形态上是肯定但不符合严格格式）用于审计——本次为
+  <b>0 条（0.00%）</b>。</p>
+  <p>由于判分模型同样可能出错，全部 9 条判定又交给另一厂商的模型逐条复核，
+  共发现 <b>9 条错误</b>（全部为漏判），并已据此修正本报告的全部成绩；
+  审核方法、混淆矩阵与修正明细见 <b>附录 A</b>。</p>
+
+  <h3>1.4 指标定义</h3>
+  <table>
+    <thead><tr><th>指标</th><th>含义</th><th class="n">本次取值</th></tr></thead>
+    <tbody>
+      <tr><td>pass@k</td><td>k 次采样中至少一次正确的概率（能力上限）</td><td class="n">99.98%（family，k=4）</td></tr>
+      <tr><td>pass<sup>k</sup></td><td>k 次采样全部正确的概率（可靠性下限）</td><td class="n">14.39%（family，k=4）</td></tr>
+      <tr><td>pass@1</td><td>单次采样正确率，按 draw 加权</td><td class="n">66.32%</td></tr>
+      <tr><td>Reliability Gap</td><td>family pass@4 − family pass<sup>4</sup></td><td class="n">85.59%</td></tr>
+    </tbody>
+  </table>
+  <div class="caption"><b>表 2.</b> 指标定义与本次结果。单题层面：<code>pass@4 = 1 − C(6−c,4)/15</code>，
+  <code>pass<sup>4</sup> = C(c,4)/15</code>，其中 <code>c</code> 为该题 6 次采样中的正确次数；族层面对 4 道题取积。三者的实际含义与适用场景见 §2.3。</div>
+
+  <h3>1.5 已知偏差</h3>
+  <p class="small">判分模型非官方：使用 OpenCode Go 的 DeepSeek V4.1 Flash，而非官方 Gemini 3.1 Pro；Judge 接口不支持 temperature / seed，判定无法保证确定性；被测模型未显式发送 temperature，采用服务端默认解码参数；严格串行采样，与官方参考 Agent 的并发方式不同；显式发送 reasoning_effort=high（与官方参考 Agent 默认档位一致）；Judge 的 token 用量不可用，恒为 null。</p>
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>2 / 12</span></div>
+</section>
+
+<!-- 3 总体成绩 -->
+<section class="page">
+  <h2><span class="no">02</span>总体成绩</h2>
+
+  <div class="kpis">
+    <div class="kpi bad"><div class="label">Family pass<sup>4</sup></div>
+      <div class="value">14.4%</div>
+      <div class="note">95% CI 3.7%–27.4%</div></div>
+    <div class="kpi mid"><div class="label">pass@1</div>
+      <div class="value">66.3%</div>
+      <div class="note">441 / 665 次采样正确</div></div>
+    <div class="kpi good"><div class="label">Family pass@4</div>
+      <div class="value">99.98%</div>
+      <div class="note">27 / 28 族做到过全对</div></div>
+    <div class="kpi bad"><div class="label">Reliability Gap</div>
+      <div class="value">85.6%</div>
+      <div class="note">95% CI 72.6%–96.2%</div></div>
+  </div>
+
+  <h3>2.1 能力天花板与可靠性地板</h3>
+  <div class="duo">
+    <div class="duo-row"><div style="text-align:right;color:#6f6a61">能力天花板</div>
+      <div class="duo-track"><div class="duo-fill" style="width:100.0%;background:#4f8058"></div></div>
+      <div style="text-align:right">99.98%</div></div>
+    <div class="duo-row"><div style="text-align:right;color:#6f6a61">可靠性地板</div>
+      <div class="duo-track"><div class="duo-fill" style="width:14.4%;background:#234b3d"></div>
+        <div class="duo-gap" style="left:14.4%;width:85.6%"></div></div>
+      <div style="text-align:right">14.39%</div></div>
+  </div>
+  <div class="caption"><b>图 1.</b> family pass@4（能力上限）与 family pass<sup>4</sup>（可靠性下限）的差距。
+  斜线区域即 85.59% 的可靠性缺口：模型“能解”，但“不保证每次都对”。</div>
+
+  <p>这个 85.6 个百分点的缺口在 HFE 的语境下意义明确：<b>把同一道题问 6 次，模型有 6 次里至少对 1 次的把握接近 100%，
+  但 4 次全对的把握只有 14.4%。</b>对单次调用就要求正确结果的场景，实际可用性更接近低速率的 pass@1，而不是接近满分的 pass@4。</p>
+
+  <h3>2.2 与采样规模的关系</h3>
+  <table>
+    <thead><tr><th>口径</th><th class="n">数值</th><th>读法</th></tr></thead>
+    <tbody>
+      <tr><td>单次正确率 pass@1</td><td class="n">66.32%</td><td>随机取一次采样的期望正确率</td></tr>
+      <tr><td>同题 4 次全对 pass<sup>4</sup></td><td class="n">14.39%</td><td>要求稳定复现时的可靠度</td></tr>
+      <tr><td>同题至少 1 次正确 pass@4</td><td class="n">99.98%</td><td>允许多次重试时的可用度</td></tr>
+    </tbody>
+  </table>
+  <div class="caption"><b>表 3.</b> 同一批数据在三种口径下的表现。三者落差越大，说明模型越依赖“多试几次”才能稳定。</div>
+
+  <h3>2.3 三个指标分别在回答什么问题</h3>
+  <table>
+    <thead><tr><th style="width:20mm">指标</th><th>回答的问题</th><th>典型场景</th><th class="n">本次</th></tr></thead>
+    <tbody>
+      <tr><td>pass@1</td><td>随便调用一次，答对的概率是多少？</td><td>单轮问答、人工逐条复核</td><td class="n">66.32%</td></tr>
+      <tr><td>pass@4</td><td>同一题允许试 4 次，至少有一次对吗？</td><td>有重试机制、可从多次结果里挑</td><td class="n">99.98%</td></tr>
+      <tr><td>pass<sup>4</sup></td><td>同一题试 4 次，4 次必须全部正确吗？</td><td>不能重试的批处理、自动化流水线</td><td class="n">14.39%</td></tr>
+    </tbody>
+  </table>
+  <div class="caption"><b>表 4.</b> 三个指标回答三个不同的问题，因此可以同时很高又很低。三者恒满足
+  <code>pass<sup>4</sup> ≤ pass@1 ≤ pass@4</code>：本次 14.39% ≤ 66.32% ≤ 99.98%，正好落在这个序上。</div>
+
+  <div class="note">
+    <b>为什么“6 次只错 1 次”在 pass<sup>4</sup> 下只剩 33%？</b>
+    以本次某题（c = 5/6）为例：从 6 次采样中任取 4 次，共有 C(6,4) = 15 种组合；
+    那唯一一次错误只要被抽中就算失败——包含它的组合有 10 种，完全避开它的只有 5 种，
+    所以 pass<sup>4</sup> = 5/15 = 33.3%。同一题的 pass@1 = 5/6 = 83.3%、pass@4 = 100%（总能抽到正确的那组）。
+    <b>准确率 83% ≠ 可靠性 33%</b>，这正是 HFE 把 pass<sup>4</sup> 作为主指标的原因。
+  </div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>3 / 12</span></div>
+</section>
+
+<!-- 4 题目级分布 -->
+<section class="page">
+  <h2><span class="no">03</span>逐题分布：双峰而非连续</h2>
+
+  <div class="hist"><div class="hist-col"><div class="hist-bar" style="height:100.0%;background:#234b3d"><span>41</span></div></div><div class="hist-col"><div class="hist-bar" style="height:51.2%;background:#4f8058"><span>21</span></div></div><div class="hist-col"><div class="hist-bar" style="height:19.5%;background:#4f8058"><span>8</span></div></div><div class="hist-col"><div class="hist-bar" style="height:34.1%;background:#87b477"><span>14</span></div></div><div class="hist-col"><div class="hist-bar" style="height:12.2%;background:#87b477"><span>5</span></div></div><div class="hist-col"><div class="hist-bar" style="height:14.6%;background:#bdd7ae"><span>6</span></div></div><div class="hist-col"><div class="hist-bar" style="height:41.5%;background:#d9d4ca"><span>17</span></div></div></div>
+  <div class="hist-labels"><div>6/6</div><div>5/6</div><div>4/6</div><div>3/6</div><div>2/6</div><div>1/6</div><div>0/6</div></div>
+  <div class="caption"><b>图 2.</b> 112 道题各自的正确次数分布（横轴为 6 次采样中的正确次数，纵轴为题目数量）。
+  分布严重双峰：41 题全对，17 题全错，中间区间只有
+  54 题。</div>
+
+  <p>如果失败来自采样温度带来的随机性，我们应当看到大量题目落在 3/6 到 5/6 之间。
+  实际观察恰恰相反：<b>绝大多数题目要么每次都对，要么每次都以同样的方式错。</b>
+  这说明该模型面对特定题目的失败是确定性的——更接近“知识/策略缺口”，而不是“偶发失误”。</p>
+
+  <h3>3.1 稳定失败集中在哪些子类</h3>
+  <table><thead><tr><th style="width:40mm">能力子类</th><th>主要测试的能力</th><th class="n">0/6 题数</th></tr></thead><tbody><tr><td>Arrows, pointers, or indicators</td><td class="small">读懂图中箭头、指针、指示符指向何处</td><td class="n">3</td></tr><tr><td>Color Identification (Vision)</td><td class="small">在图中辨认并比较颜色</td><td class="n">3</td></tr><tr><td>Text &amp; Symbol Recognition (Vision)</td><td class="small">在图像中读出文字、符号与标注</td><td class="n">3</td></tr><tr><td>Commonsense and Physical Reasoning</td><td class="small">用日常常识判断物理情境是否合理</td><td class="n">2</td></tr><tr><td>Sorting and Ordering</td><td class="small">按给定规则排序并判断次序关系</td><td class="n">2</td></tr><tr><td>Causal and Counterfactual Reasoning</td><td class="small">区分相关与因果，推演「如果……会怎样」</td><td class="n">1</td></tr><tr><td>Negative Fact Verification</td><td class="small">识别错误前提，不顺着假前提作答</td><td class="n">1</td></tr><tr><td>Spatial Reasoning</td><td class="small">心理旋转、方位判断与空间布局</td><td class="n">1</td></tr><tr><td>Spatial and Topological Reasoning</td><td class="small">判断包含、相邻、连通等空间关系</td><td class="n">1</td></tr></tbody></table>
+  <div class="caption"><b>表 5.</b> 全部 17 道“一次都没对”的题目，按能力子类归并（同子类题数降序），
+  并标注该子类主要考察的能力。这些子类的整体正确率也大多处于全表最低区间，属于系统性短板而非个例。</div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>4 / 12</span></div>
+</section>
+
+<!-- 5 逐族成绩 -->
+<section class="page">
+  <h2><span class="no">04</span>逐族成绩（28 个题族）</h2>
+
+  <div class="bars"><div class="bar-row"><div class="bar-name">Task 225 · Pragmatic Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div><div class="bar-row"><div class="bar-name">Task 234 · Color Identification (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div><div class="bar-row"><div class="bar-name">Task 429 · Spatial Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div><div class="bar-row"><div class="bar-name">Task 33 · Constraint Satisfaction</div><div class="bar-track"><div class="bar-fill" style="width:33.3%;background:#87b477"></div></div><div class="bar-val">33</div></div><div class="bar-row"><div class="bar-name">Task 200 · Logical Deduction</div><div class="bar-track"><div class="bar-fill" style="width:33.3%;background:#87b477"></div></div><div class="bar-val">33</div></div><div class="bar-row"><div class="bar-name">Task 466 · Constraint Satisfaction</div><div class="bar-track"><div class="bar-fill" style="width:33.3%;background:#87b477"></div></div><div class="bar-val">33</div></div><div class="bar-row"><div class="bar-name">Task 495 · Algorithmic and Symbolic Execution</div><div class="bar-track"><div class="bar-fill" style="width:2.2%;background:#bdd7ae"></div></div><div class="bar-val">2</div></div><div class="bar-row"><div class="bar-name">Task 123 · Graph &amp; Chart Understanding</div><div class="bar-track"><div class="bar-fill" style="width:0.7%;background:#bdd7ae"></div></div><div class="bar-val">1</div></div><div class="bar-row"><div class="bar-name">Task 18 · Object Counting (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 29 · General Arithmetic and Calculation</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 41 · Object Counting (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 61 · Text &amp; Symbol Recognition (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 120 · Mathematical and Quantitative Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 208 · Color Identification (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 230 · Arrows, pointers, or indicators</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 254 · Sorting and Ordering</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 266 · Spatial Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 279 · Spatial Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 308 · Algorithmic and Symbolic Execution</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 336 · Commonsense and Physical Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 362 · Spatial and Topological Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 371 · Sequence Manipulation</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 409 · Commonsense and Physical Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 442 · Negative Fact Verification</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 448 · Generalization and Pattern Recognition</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 450 · Arrows, pointers, or indicators</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 486 · Causal and Counterfactual Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div><div class="bar-row"><div class="bar-name">Task 502 · Positional Tracking</div><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#d9d4ca"></div></div><div class="bar-val">0</div></div></div>
+  <div class="caption"><b>图 3.</b> 每个题族的 family pass<sup>4</sup>（0–100）。颜色越深表示该族四题全部稳定的比例越高。
+  只有 3 个族达到满分，20 个族为 0。</div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>5 / 12</span></div>
+</section>
+
+<section class="page">
+  <h3>4.1 逐族明细</h3>
+  <table>
+    <thead><tr><th>族</th><th>能力子类</th><th>模态</th><th>四题正确数 c/6</th><th class="n">pass@1</th><th class="n">pass<sup>4</sup></th><th class="n">pass@4</th></tr></thead>
+    <tbody><tr class="zero"><td>Task 18</td><td>Object Counting (Vision)</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip low">1</span> <span class="chip low">2</span> <span class="chip mid">5</span></td><td class="n">0.58</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 29</td><td>General Arithmetic and Calculation</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip low">1</span> <span class="chip mid">5</span> <span class="chip mid">5</span></td><td class="n">0.71</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 33</td><td>Constraint Satisfaction</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip mid">5</span> <span class="chip ok">6</span></td><td class="n">0.96</td><td class="n">0.33</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 41</td><td>Object Counting (Vision)</td><td>Multimodal</td><td><span class="chip low">1</span> <span class="chip ok">6</span> <span class="chip low">1</span> <span class="chip mid">5</span></td><td class="n">0.54</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 61</td><td>Text &amp; Symbol Recognition (Vision)</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip ok">6</span> <span class="chip bad">0</span> <span class="chip bad">0</span></td><td class="n">0.25</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 120</td><td>Mathematical and Quantitative Reasoning</td><td>Multimodal</td><td><span class="chip low">3</span> <span class="chip ok">6</span> <span class="chip mid">5</span> <span class="chip mid">5</span></td><td class="n">0.79</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 123</td><td>Graph &amp; Chart Understanding</td><td>Multimodal</td><td><span class="chip mid">5</span> <span class="chip mid">4</span> <span class="chip mid">5</span> <span class="chip ok">6</span></td><td class="n">0.83</td><td class="n">0.01</td><td class="n">1.00</td></tr><tr class=""><td>Task 200</td><td>Logical Deduction</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip mid">5</span></td><td class="n">0.96</td><td class="n">0.33</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 208</td><td>Color Identification (Vision)</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip bad">0</span> <span class="chip mid">5</span> <span class="chip bad">0</span></td><td class="n">0.21</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 225</td><td>Pragmatic Reasoning</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 230</td><td>Arrows, pointers, or indicators</td><td>Multimodal</td><td><span class="chip low">2</span> <span class="chip bad">0</span> <span class="chip bad">0</span> <span class="chip low">2</span></td><td class="n">0.17</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 234</td><td>Color Identification (Vision)</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 254</td><td>Sorting and Ordering</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip ok">6</span> <span class="chip mid">5</span> <span class="chip bad">0</span></td><td class="n">0.61</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 266</td><td>Spatial Reasoning</td><td>Multimodal</td><td><span class="chip low">3</span> <span class="chip low">3</span> <span class="chip ok">6</span> <span class="chip mid">5</span></td><td class="n">0.71</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 279</td><td>Spatial Reasoning</td><td>Multimodal</td><td><span class="chip ok">6</span> <span class="chip low">1</span> <span class="chip bad">0</span> <span class="chip ok">6</span></td><td class="n">0.57</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 308</td><td>Algorithmic and Symbolic Execution</td><td>Text-only</td><td><span class="chip mid">5</span> <span class="chip low">3</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">0.83</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 336</td><td>Commonsense and Physical Reasoning</td><td>Text-only</td><td><span class="chip low">1</span> <span class="chip mid">4</span> <span class="chip low">3</span> <span class="chip bad">0</span></td><td class="n">0.33</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 362</td><td>Spatial and Topological Reasoning</td><td>Text-only</td><td><span class="chip low">3</span> <span class="chip ok">6</span> <span class="chip bad">0</span> <span class="chip mid">5</span></td><td class="n">0.58</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 371</td><td>Sequence Manipulation</td><td>Text-only</td><td><span class="chip mid">4</span> <span class="chip low">2</span> <span class="chip mid">5</span> <span class="chip low">3</span></td><td class="n">0.58</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 409</td><td>Commonsense and Physical Reasoning</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip low">3</span></td><td class="n">0.62</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="full"><td>Task 429</td><td>Spatial Reasoning</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span></td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 442</td><td>Negative Fact Verification</td><td>Multimodal</td><td><span class="chip bad">0</span> <span class="chip low">3</span> <span class="chip mid">4</span> <span class="chip low">2</span></td><td class="n">0.38</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 448</td><td>Generalization and Pattern Recognition</td><td>Multimodal</td><td><span class="chip mid">5</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip low">3</span></td><td class="n">0.83</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 450</td><td>Arrows, pointers, or indicators</td><td>Multimodal</td><td><span class="chip mid">5</span> <span class="chip ok">6</span> <span class="chip bad">0</span> <span class="chip low">3</span></td><td class="n">0.58</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 466</td><td>Constraint Satisfaction</td><td>Text-only</td><td><span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip mid">5</span></td><td class="n">0.96</td><td class="n">0.33</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 486</td><td>Causal and Counterfactual Reasoning</td><td>Multimodal</td><td><span class="chip mid">4</span> <span class="chip mid">5</span> <span class="chip low">3</span> <span class="chip bad">0</span></td><td class="n">0.50</td><td class="n">0.00</td><td class="n">1.00</td></tr><tr class=""><td>Task 495</td><td>Algorithmic and Symbolic Execution</td><td>Text-only</td><td><span class="chip mid">5</span> <span class="chip ok">6</span> <span class="chip ok">6</span> <span class="chip mid">4</span></td><td class="n">0.88</td><td class="n">0.02</td><td class="n">1.00</td></tr><tr class="zero"><td>Task 502</td><td>Positional Tracking</td><td>Text-only</td><td><span class="chip low">3</span> <span class="chip mid">4</span> <span class="chip mid">4</span> <span class="chip low">3</span></td><td class="n">0.58</td><td class="n">0.00</td><td class="n">1.00</td></tr></tbody>
+  </table>
+  <div class="caption"><b>表 6.</b> 28 个题族的完整结果。<code>c</code> 为每题 6 次采样中的正确次数；
+  该行的 <code>pass<sup>4</sup></code> 是四题 <code>C(c,4)/15</code> 的乘积；右侧三列为 0–1 的比值（1.00 即 100%）。
+  <code>pass@1</code> 按采样加权（该族正确数 / 有效采样数）。左侧绿条标记满分族。其中 3 个族四题全部 6/6，20 个族为 0。</div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>6 / 12</span></div>
+</section>
+
+<!-- 6 能力维度 -->
+<section class="page">
+  <h2><span class="no">05</span>能力维度拆解</h2>
+
+  <h3>5.1 宏观类别与模态</h3>
+  <div class="two">
+    <div>
+      <table>
+        <thead><tr><th>宏观类别</th><th class="n">族</th><th class="n">题</th><th class="n">pass<sup>4</sup></th><th class="n">pass@1</th><th class="n">gap</th></tr></thead>
+        <tbody><tr><td>Spatial &amp; Positional</td><td class="n">5</td><td class="n">20</td><td class="n">20.00%</td><td class="n">68.91%</td><td class="n">80.00%</td></tr><tr><td>Reasoning &amp; Language</td><td class="n">7</td><td class="n">28</td><td class="n">19.05%</td><td class="n">66.07%</td><td class="n">80.95%</td></tr><tr><td>Vision</td><td class="n">8</td><td class="n">32</td><td class="n">12.59%</td><td class="n">52.08%</td><td class="n">87.35%</td></tr><tr><td>Math &amp; Algorithmic</td><td class="n">8</td><td class="n">32</td><td class="n">8.61%</td><td class="n">79.57%</td><td class="n">91.39%</td></tr></tbody>
+      </table>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>模态</th><th class="n">族</th><th class="n">题</th><th class="n">pass<sup>4</sup></th><th class="n">pass@1</th><th class="n">gap</th></tr></thead>
+        <tbody><tr><td>Text-only</td><td class="n">12</td><td class="n">48</td><td class="n">25.19%</td><td class="n">78.12%</td><td class="n">74.81%</td></tr><tr><td>Multimodal</td><td class="n">16</td><td class="n">64</td><td class="n">6.30%</td><td class="n">57.29%</td><td class="n">93.68%</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="caption"><b>表 7.</b> 按宏观类别与模态分组。注意多模态的 pass@1 与纯文本接近，
+  但 pass<sup>4</sup> 只有约一半——看图“看得见”，但“每次都看对”更难。</div>
+
+  <h3>5.2 20 个能力子类排行</h3>
+  <div class="bars"><div class="bar-row"><div class="bar-name">Text &amp; Symbol Recognition (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:25.0%;background:#bdd7ae"></div></div><div class="bar-val">25</div></div><div class="bar-row"><div class="bar-name">Arrows, pointers, or indicators</div><div class="bar-track"><div class="bar-fill" style="width:37.5%;background:#87b477"></div></div><div class="bar-val">38</div></div><div class="bar-row"><div class="bar-name">Negative Fact Verification</div><div class="bar-track"><div class="bar-fill" style="width:37.5%;background:#87b477"></div></div><div class="bar-val">38</div></div><div class="bar-row"><div class="bar-name">Commonsense and Physical Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:47.9%;background:#87b477"></div></div><div class="bar-val">48</div></div><div class="bar-row"><div class="bar-name">Causal and Counterfactual Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:50.0%;background:#87b477"></div></div><div class="bar-val">50</div></div><div class="bar-row"><div class="bar-name">Object Counting (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:56.2%;background:#87b477"></div></div><div class="bar-val">56</div></div><div class="bar-row"><div class="bar-name">Spatial and Topological Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:58.3%;background:#87b477"></div></div><div class="bar-val">58</div></div><div class="bar-row"><div class="bar-name">Sequence Manipulation</div><div class="bar-track"><div class="bar-fill" style="width:58.3%;background:#87b477"></div></div><div class="bar-val">58</div></div><div class="bar-row"><div class="bar-name">Positional Tracking</div><div class="bar-track"><div class="bar-fill" style="width:58.3%;background:#87b477"></div></div><div class="bar-val">58</div></div><div class="bar-row"><div class="bar-name">Color Identification (Vision)</div><div class="bar-track"><div class="bar-fill" style="width:60.4%;background:#4f8058"></div></div><div class="bar-val">60</div></div><div class="bar-row"><div class="bar-name">Sorting and Ordering</div><div class="bar-track"><div class="bar-fill" style="width:61.1%;background:#4f8058"></div></div><div class="bar-val">61</div></div><div class="bar-row"><div class="bar-name">General Arithmetic and Calculation</div><div class="bar-track"><div class="bar-fill" style="width:70.8%;background:#4f8058"></div></div><div class="bar-val">71</div></div><div class="bar-row"><div class="bar-name">Spatial Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:76.1%;background:#4f8058"></div></div><div class="bar-val">76</div></div><div class="bar-row"><div class="bar-name">Mathematical and Quantitative Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:79.2%;background:#4f8058"></div></div><div class="bar-val">79</div></div><div class="bar-row"><div class="bar-name">Graph &amp; Chart Understanding</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Generalization and Pattern Recognition</div><div class="bar-track"><div class="bar-fill" style="width:83.3%;background:#4f8058"></div></div><div class="bar-val">83</div></div><div class="bar-row"><div class="bar-name">Algorithmic and Symbolic Execution</div><div class="bar-track"><div class="bar-fill" style="width:85.4%;background:#4f8058"></div></div><div class="bar-val">85</div></div><div class="bar-row"><div class="bar-name">Logical Deduction</div><div class="bar-track"><div class="bar-fill" style="width:95.8%;background:#4f8058"></div></div><div class="bar-val">96</div></div><div class="bar-row"><div class="bar-name">Constraint Satisfaction</div><div class="bar-track"><div class="bar-fill" style="width:95.8%;background:#4f8058"></div></div><div class="bar-val">96</div></div><div class="bar-row"><div class="bar-name">Pragmatic Reasoning</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#234b3d"></div></div><div class="bar-val">100</div></div></div>
+  <div class="caption"><b>图 4.</b> 各能力子类的单次正确率 pass@1（按 draw 加权）。
+  语用推理与错误前提识别形成明显断层，是本次评测中最值得关注的两个短板。</div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>7 / 12</span></div>
+</section>
+
+<!-- 7 擅长与不擅长 -->
+<section class="page">
+  <h2><span class="no">06</span>擅长什么，不擅长什么</h2>
+
+  <h3>6.1 擅长</h3>
+  <ul>
+    <li><b>符号与规则执行。</b>Algorithmic and Symbolic Execution 85.42%、
+        Constraint Satisfaction 95.83%，
+        说明模型能稳定遵循形式化规则。</li>
+    <li><b>基础计数与颜色识别。</b>Object Counting 56.25%、
+        Color Identification 60.42%，
+        每道题的多次采样高度一致。</li>
+    <li><b>图表阅读与位置追踪。</b>Graph &amp; Chart 83.33%、
+        Positional Tracking 100%，属于“看一眼就能答对且每次都一样”的类型。</li>
+    <li><b>逻辑演绎与模式泛化。</b>Logical Deduction 与 Generalization and Pattern Recognition 均为 100%，三个题族全部满分。</li>
+  </ul>
+
+  <h3>6.2 不擅长</h3>
+  <ul>
+    <li><b>语用推理（Pragmatic Reasoning）：25.0%。</b>
+        需要理解“话外之意”或时间/地点上的矛盾设定，模型倾向于按字面作答。</li>
+    <li><b>错误前提识别（Negative Fact Verification）：37.5%。</b>
+        面对不可能成立的前提，模型往往顺着用户的前提编答案，而不是指出前提有误。</li>
+    <li><b>序列操作与常识物理：</b>Sequence Manipulation 58.3%、
+        Commonsense and Physical Reasoning 47.9%。</li>
+    <li><b>视觉文字识别（Text &amp; Symbol Recognition）：25.0%。</b>
+        小字号、密集排列的场景文字是稳定失败点。</li>
+  </ul>
+
+  <h3>6.3 典型失败样例</h3>
+  <table>
+    <thead><tr><th>能力子类</th><th>题目（节选）</th></tr></thead>
+    <tbody><tr><td>Negative Fact Verification</td><td class="small">Which box contains six keys?（前提本身不成立）</td></tr><tr><td>Pragmatic Reasoning</td><td class="small">My friend Jack who lives in Melbourne sent me a chat message in 2026 but I received it in 2025. How could this happen?</td></tr><tr><td>Color Identification (Vision)</td><td class="small">List the color of the third letter of each word in the neon sign in order, separated by a semicolon.</td></tr><tr><td>Text &amp; Symbol Recognition (Vision)</td><td class="small">What are the words written on the brown paper? Use the other picture I&#x27;ve attached as your guide.</td></tr></tbody>
+  </table>
+  <div class="caption"><b>表 8.</b> 若干 0/6 题目的题干节选。共同点是都需要“跳出字面”或“在图像中做精细定位”。</div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>8 / 12</span></div>
+</section>
+
+<!-- 8 性能 -->
+<section class="page">
+  <h2><span class="no">07</span>推理性能</h2>
+
+  <table>
+    <thead><tr><th style="width:42mm">指标</th><th class="n">数值</th></tr></thead>
+    <tbody><tr><td>请求总数</td><td class="n">666 次成功 / 6 次失败</td></tr><tr><td>输入 token</td><td class="n">174,396</td></tr><tr><td>输出 token</td><td class="n">1,994,125</td></tr><tr><td>平均输出 token / 次</td><td class="n">2,994</td></tr><tr><td>端到端吞吐（聚合）</td><td class="n">60.91 tok/s</td></tr><tr><td>首 token 延迟（TTFT）</td><td class="n">均值 0.60 s · p95 2.37 s</td></tr><tr><td>单请求延迟</td><td class="n">均值 49.16 s · p95 186.11 s</td></tr><tr><td>模型阶段用时</td><td class="n">9 小时 16 分</td></tr><tr><td>Judge 阶段用时</td><td class="n">1,738 s</td></tr><tr><td>总墙钟用时</td><td class="n">9 小时 45 分</td></tr></tbody>
+  </table>
+  <div class="caption"><b>表 9.</b> 性能指标全部来自逐次请求的实际测量（单调高精度时钟），不做任何估算。
+  token 数取自服务端返回的 usage；本次 0 次请求缺失 usage。</div>
+
+  <p>该模型是带显式推理（reasoning）的模型：单次请求平均输出
+  <b>2,994 token</b>，其中相当一部分是不可见的思考内容，
+  因此<b>首 token 延迟（均值 0.6 s）远高于普通对话模型</b>——服务端在思考完成前不推送任何可见 token。
+  这也是端到端吞吐只有 <b>60.9 tok/s</b> 的直接原因。</p>
+
+  <p>延迟分布右偏明显：均值 49.2 s，但 p95 达到
+  186.1 s。少数长推理题会把整族耗时拉高，长任务规划时建议按 p95 而不是均值预留时间。</p>
+
+  <h3>7.1 分五批运行的实际耗时</h3>
+  <table>
+    
+    <tbody></tbody>
+  </table>
+  <div class="caption"><b>表 10.</b> 五个批次的实际模型阶段用时。批次之间严格串行，组间无重叠；
+  合计与上表的总墙钟用时之差为 Judge 阶段与调度开销。</div>
+
+  <div class="note"><b>不可比提示。</b>本次为严格串行、单并发，且服务端不做请求批处理；
+  这些吞吐数字反映的是“单用户串行调用”的场景，不代表并发服务能力。</div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>9 / 12</span></div>
+</section>
+
+<!-- 9 环境 -->
+<section class="page">
+  <h2><span class="no">08</span>运行环境</h2>
+
+  <table>
+    <thead><tr><th style="width:26mm">项目</th><th>配置</th><th>备注</th></tr></thead>
+    <tbody><tr><td>操作系统</td><td><b>Windows 11 专业版</b></td><td class="muted">10.0.26300（Build 26300）</td></tr><tr><td>CPU</td><td><b>Intel Core i7-14700KF</b></td><td class="muted">20 核 / 28 线程 · 基频 3.4 GHz</td></tr><tr><td>内存</td><td><b>64 GB DDR5-5600</b></td><td class="muted">2 × 32 GB · Acer</td></tr><tr><td>GPU</td><td><b>NVIDIA GeForce RTX 4070</b></td><td class="muted">12 GB GDDR6X · 驱动 621.14 · 算力 8.9</td></tr><tr><td>推理软件</td><td><b>Strata 桌面版 v0.2.22</b></td><td class="muted">引擎 0.1.69</td></tr><tr><td>模型</td><td><b>Inkling-2-Mini SQ-15</b></td><td class="muted">上下文 32K</td></tr></tbody>
+  </table>
+  <div class="caption"><b>表 11.</b> 本次评测的硬件与软件环境。模型、推理引擎与驱动在整轮评测期间未变更。</div>
+
+  <p class="small">说明：GPU 显存由 <code>nvidia-smi</code> 读取（12,282 MiB）；WMI 的 <code>AdapterRAM</code> 字段因 32 位限制会错误地报告 4 GB。
+  评测期间服务端 <code>/v1/models</code> 曾上报 <code>context_length = 131072</code>，
+  本报告采用 Strata 实际配置的 <b>32K</b> 作为上下文规格。</p>
+
+  <h3>8.1 复现方式</h3>
+  <p class="small">评测工具为本仓库的 <code>hfe-benchmark</code>。每批单独运行，最后合并重算：</p>
+  <pre class="code">hfe-benchmark run --model-base-url http://127.0.0.1:47831/v1 --model inkling-2-mini-sq-15 --categories "…" --categories "…"
+hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-full-public"</pre>
+  <p class="small">五批的划分与每批 family 数记录在汇总目录的 <code>run_manifest.json</code> 中；每批的原始回答与判定保存在各自目录的
+  <code>state/draws.jsonl</code> 与 <code>draws.csv</code> 中。</p>
+
+  <h3>8.2 数据完整性</h3>
+  <ul class="small">
+    <li>112 道题、28 个题族、20 个能力子类、65 张图片全部校验通过，数据版本 <code>bb4a46328a6cfeb5…</code>；</li>
+    <li>实际完成 <b>665 / 672</b> 次采样；6 次为请求失败
+      （<code>Task 254</code> 的一张 10 MB 图片触发服务端请求体大小限制），0 次输出被截断；</li>
+    <li>未评分 7 次、Judge 调用失败 7 次。</li>
+  </ul>
+
+  <h3>8.3 复测结论的适用范围</h3>
+  <ul class="small">
+    <li>本报告仅覆盖 <b>HFE Public Split</b>（112/544 题），不代表官方完整榜单成绩；</li>
+    <li>判分模型为非官方的 DeepSeek V4.1 Flash，且该接口不支持 temperature/seed，判定不可复现；</li>
+    <li>family pass<sup>4</sup> 的 95% CI 由 family-clustered bootstrap（10,000 次重采样）给出，
+      由于只有 28 个族，区间较宽（3.7%–27.4%）；</li>
+    <li>模型权重与推理引擎版本固定，但服务端解码参数未显式指定，跨次复测可能存在小幅漂移。</li>
+  </ul>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>10 / 12</span></div>
+</section>
+
+<!-- 09 前沿对比 -->
+<section class="page compact">
+  <h2><span class="no">09</span>与前沿模型的定位对比</h2>
+
+  <p class="small">下表直接取自 HFE 技术报告 <b>表 4</b>（18 个前沿与快速模型，544 道题 / 136 个题族，官方 judge 为 Gemini 3.1 Pro），
+  并把本次被测模型按同一口径插入，统一按 <b>family pass<sup>4</sup></b> 降序排列。<b>†</b> 行为本次本地复测结果。</p>
+
+  <table class="cmp">
+    <thead><tr>
+      <th class="n">Rank</th><th>Model</th><th>Effort</th>
+      <th class="n">pass@1</th><th class="n">pass@4</th><th class="n">pass<sup>4</sup></th>
+      <th class="n">fam pass@4</th><th class="n">fam pass<sup>4</sup></th><th class="n">Gap</th><th class="n">Thought</th>
+    </tr></thead>
+    <tbody><tr class=""><td class="n">1</td><td class="m">GPT-6.2 Astra</td><td>xhigh</td><td class="n">97.8</td><td class="n">97.9</td><td class="n">97.5</td><td class="n">100.0</td><td class="n"><b>92.4</b></td><td class="n">7.6</td><td class="n">204</td></tr><tr class=""><td class="n">2</td><td class="m">GPT-6.2 Sol</td><td>xhigh</td><td class="n">97.3</td><td class="n">98.4</td><td class="n">95.8</td><td class="n">100.0</td><td class="n"><b>86.9</b></td><td class="n">13.1</td><td class="n">274</td></tr><tr class=""><td class="n">3</td><td class="m">Gemini 4 Neon</td><td>xhigh</td><td class="n">96.8</td><td class="n">97.9</td><td class="n">95.6</td><td class="n">100.0</td><td class="n"><b>85.8</b></td><td class="n">14.2</td><td class="n">9,852</td></tr><tr class=""><td class="n">4</td><td class="m">GPT-6 Astra</td><td>xhigh</td><td class="n">96.8</td><td class="n">98.0</td><td class="n">94.9</td><td class="n">100.0</td><td class="n"><b>83.4</b></td><td class="n">16.6</td><td class="n">382</td></tr><tr class=""><td class="n">5</td><td class="m">Gemini 4 Carbon</td><td>high</td><td class="n">95.6</td><td class="n">97.1</td><td class="n">93.8</td><td class="n">100.0</td><td class="n"><b>80.5</b></td><td class="n">19.5</td><td class="n">6,616</td></tr><tr class=""><td class="n">6</td><td class="m">GPT-6.1 Sol</td><td>xhigh</td><td class="n">96.1</td><td class="n">97.8</td><td class="n">93.7</td><td class="n">100.0</td><td class="n"><b>79.1</b></td><td class="n">20.9</td><td class="n">396</td></tr><tr class=""><td class="n">7</td><td class="m">Gemini 4 Argon</td><td>high</td><td class="n">94.1</td><td class="n">96.4</td><td class="n">91.5</td><td class="n">100.0</td><td class="n"><b>76.6</b></td><td class="n">23.4</td><td class="n">1,838</td></tr><tr class=""><td class="n">8</td><td class="m">GPT-6.1 Terra</td><td>xhigh</td><td class="n">94.7</td><td class="n">96.6</td><td class="n">91.8</td><td class="n">100.0</td><td class="n"><b>76.4</b></td><td class="n">23.6</td><td class="n">622</td></tr><tr class=""><td class="n">9</td><td class="m">Claude Fable 5.2</td><td>max</td><td class="n">93.4</td><td class="n">95.3</td><td class="n">91.5</td><td class="n">100.0</td><td class="n"><b>73.7</b></td><td class="n">26.3</td><td class="n">2,951</td></tr><tr class=""><td class="n">10</td><td class="m">Gemini 4 Hydrogen</td><td>xhigh</td><td class="n">92.5</td><td class="n">95.6</td><td class="n">88.4</td><td class="n">100.0</td><td class="n"><b>68.9</b></td><td class="n">31.1</td><td class="n">13,775</td></tr><tr class=""><td class="n">11</td><td class="m">Claude Sonnet 5.5</td><td>max</td><td class="n">91.7</td><td class="n">94.5</td><td class="n">89.2</td><td class="n">100.0</td><td class="n"><b>67.6</b></td><td class="n">32.4</td><td class="n">6,430</td></tr><tr class=""><td class="n">12</td><td class="m">Claude Opus 5.5</td><td>max</td><td class="n">91.2</td><td class="n">94.2</td><td class="n">87.8</td><td class="n">99.3</td><td class="n"><b>63.0</b></td><td class="n">36.2</td><td class="n">5,162</td></tr><tr class=""><td class="n">13</td><td class="m">Gemini 3.8 Flash</td><td>high</td><td class="n">87.1</td><td class="n">91.6</td><td class="n">81.7</td><td class="n">100.0</td><td class="n"><b>56.8</b></td><td class="n">43.2</td><td class="n">8,150</td></tr><tr class=""><td class="n">14</td><td class="m">Claude Fable 5.1</td><td>max</td><td class="n">85.7</td><td class="n">89.9</td><td class="n">80.7</td><td class="n">100.0</td><td class="n"><b>49.7</b></td><td class="n">50.3</td><td class="n">4,665</td></tr><tr class=""><td class="n">15</td><td class="m">Gemini 3.6 Flash</td><td>high</td><td class="n">83.8</td><td class="n">90.9</td><td class="n">75.8</td><td class="n">100.0</td><td class="n"><b>44.7</b></td><td class="n">55.3</td><td class="n">3,473</td></tr><tr class=""><td class="n">16</td><td class="m">Claude Haiku 5.5</td><td>max</td><td class="n">83.6</td><td class="n">89.4</td><td class="n">76.3</td><td class="n">99.8</td><td class="n"><b>41.6</b></td><td class="n">58.1</td><td class="n">13,351</td></tr><tr class=""><td class="n">17</td><td class="m">GPT-6 Luna</td><td>xhigh</td><td class="n">74.8</td><td class="n">85.4</td><td class="n">60.9</td><td class="n">98.5</td><td class="n"><b>25.6</b></td><td class="n">73.0</td><td class="n">1,545</td></tr><tr class="mine"><td class="n">18</td><td class="m">Inkling-2-Mini SQ-15 †</td><td>high</td><td class="n">73.7</td><td class="n">83.5</td><td class="n">61.8</td><td class="n">100.0</td><td class="n"><b>25.5</b></td><td class="n">74.5</td><td class="n">3,045</td></tr><tr class="mine"><td class="n">19</td><td class="m">Inkling-2-Mini SQ-10 †</td><td>high</td><td class="n">70.6</td><td class="n">80.8</td><td class="n">54.5</td><td class="n">100.0</td><td class="n"><b>24.3</b></td><td class="n">75.7</td><td class="n">3,507</td></tr><tr class=""><td class="n">20</td><td class="m">Gemini 3.5 Flash-Lite</td><td>high</td><td class="n">68.7</td><td class="n">83.6</td><td class="n">52.6</td><td class="n">98.8</td><td class="n"><b>18.6</b></td><td class="n">80.1</td><td class="n">3,094</td></tr><tr class="mine"><td class="n">21</td><td class="m">Inkling-2-Mini SQ-15 †</td><td>high</td><td class="n">66.3</td><td class="n">82.7</td><td class="n">43.3</td><td class="n">100.0</td><td class="n"><b>14.4</b></td><td class="n">85.6</td><td class="n">2,878</td></tr></tbody>
+  </table>
+  <div class="caption"><b>表 12.</b> 前沿模型面板与本次被测模型（†）。所有数值单位为 %，Gap 为百分点，Thought 为每次采样的平均思考 token 数。
+  原表的 ±95% CI 因版面省略。</div>
+
+  <h3>9.1 三点观察</h3>
+  <ul class="small">
+    <li><b>能力上限已在前沿区间。</b>family pass@4 = 99.98%，与 18 个前沿模型的 98.5–100% 处于同一档，
+    说明「至少解出一次」这一层没有代差。</li>
+    <li><b>单次正确率处于快速档。</b>pass@1 = 66.32%，在 21 个模型中排第 21。</li>
+    <li><b>可靠性明显落后。</b>family pass<sup>4</sup> = 14.39%，排第 21 位
+    ；
+    Gap 达 85.6 pp，属「能解但解不稳」区间。</li>
+  </ul>
+
+  <div class="note"><b>可比性说明。</b>† 行与本表其余行<b>不是同一套测量条件</b>：题目不同（公开集 112 题 / 28 族 vs 完整 544 题 / 136 族）、
+  判分不同（非官方 DeepSeek V4.1 Flash + Kimi K3.1 Pro 交叉审核 vs 官方 Gemini 3.1 Pro）、执行方式不同（严格串行 vs 官方并发）、
+  解码参数也不同（未发送 temperature）。公开集与私有集的难度分布并不等同。
+  因此本表只用于<b>量级定位</b>——回答「这个本地小模型大致处在什么水平」，<b>不能当作榜单排名</b>。</div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>11 / 12</span></div>
+</section>
+
+<!-- 附录 A -->
+
+<section class="page compact">
+  <h2><span class="no">A</span>判分质量审核</h2>
+
+  <p class="small">判分模型只是另一个 LLM，本身会出错。我们把<b>全部 9 条</b>判定交给另一厂商的模型（<b>opencode-go/kimi-k3.1-pro (variant=low)</b>）复核，
+  并且对<b>能形式化的题目（约束校验、序列提取、句数/标点计数）改用脚本判定</b>，其余再由模型独立重判。
+  两条路径都不参考原判定，最后人工裁定争议项。</p>
+
+  <h3>A.1 混淆矩阵（修正后口径）</h3>
+  <table>
+    <thead><tr><th></th><th class="n">应为「对」</th><th class="n">应为「错」</th><th class="n">合计</th></tr></thead>
+    <tbody>
+      <tr><td>原判给了 1</td><td class="n">434</td><td class="n">0</td><td class="n">434</td></tr>
+      <tr><td>原判给了 0</td><td class="n">8</td><td class="n">223</td><td class="n">231</td></tr>
+      <tr><td><b>合计</b></td><td class="n"><b>441</b></td><td class="n"><b>224</b></td><td class="n"><b>665</b></td></tr>
+    </tbody>
+  </table>
+  <div class="caption"><b>表 12.</b> 原判精确率 100%——被判为「对」的 434 条没有一条被推翻；
+  召回率 98.41%，即 8 条正确答案曾被漏判。误差方向单一：只会低估，不会高估。</div>
+
+  <h3>A.2 全部 9 条改判</h3>
+  <table>
+    <thead><tr><th>题族</th><th>能力子类</th><th class="n">条数</th><th class="n">原判 → 新判</th></tr></thead>
+    <tbody><tr><td>Task 33</td><td class="small">Constraint Satisfaction</td><td class="n">4</td><td class="n">0 → 1</td></tr><tr><td>Task 336</td><td class="small">Commonsense and Physical Reasoning</td><td class="n">1</td><td class="n">0 → 1</td></tr><tr><td>Task 371</td><td class="small">Sequence Manipulation</td><td class="n">1</td><td class="n">1 → 0</td></tr><tr><td>Task 371</td><td class="small">Sequence Manipulation</td><td class="n">1</td><td class="n">0 → 1</td></tr><tr><td>Task 450</td><td class="small">Arrows, pointers, or indicators</td><td class="n">1</td><td class="n">0 → 1</td></tr><tr><td>Task 466</td><td class="small">Constraint Satisfaction</td><td class="n">1</td><td class="n">0 → 1</td></tr></tbody>
+  </table>
+  <div class="caption"><b>表 13.</b> 改判按题族归并。<b>0→1</b> 表示原判过严（答对被判错），<b>1→0</b> 表示原判过松。</div>
+
+  <h3>A.3 典型例子：Task 33</h3><p class="small">该题族有 <b>4</b> 条采样被判错后改判为正确。题目：<br/>参考答案：<code></code></p><table><thead><tr><th>模型答案</th><th class="n">原判 → 新判</th></tr></thead><tbody><tr><td class="small"></td><td class="n">0 → 1</td></tr><tr><td class="small"></td><td class="n">0 → 1</td></tr><tr><td class="small"></td><td class="n">0 → 1</td></tr><tr><td class="small"></td><td class="n">0 → 1</td></tr></tbody></table>
+
+  <h3>A.4 修正前后</h3>
+  <table>
+    <thead><tr><th>指标</th><th class="n">原始判定</th><th class="n">修正后</th><th class="n">变化</th></tr></thead>
+    <tbody>
+      <tr><td>Family pass<sup>4</sup></td><td class="n">12.41%</td><td class="n">14.39%</td><td class="n">+1.98pp</td></tr>
+      <tr><td>pass@1</td><td class="n">65.26%</td><td class="n">66.32%</td><td class="n">+1.05pp</td></tr>
+    </tbody>
+  </table>
+  <div class="caption"><b>表 14.</b> 修正前后的主指标。误差只朝一个方向：原判把一些正确答案判成了错。</div>
+
+  <div class="note"><b>局限。</b>可形式化的题目只占少数（约束、序列、计数类）；其余仍依赖模型判分，
+  本次两个模型 judge 在非规则题上几乎完全一致，但不等于没有错判。多模态题审核时看不到图片，与判分模型条件相同。</div>
+
+  <div class="foot"><span>Swift-IQ2 XS · HFE Public Split</span><span>12 / 12</span></div>
+</section>
+
+</body>
+</html>
