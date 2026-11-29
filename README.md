@@ -1,8 +1,8 @@
-# baosongle.github.io
+# 技术报告站点
 
 个人 GitHub Pages 站点，托管本地大模型评测的技术报告。
 
-站点首页：<https://baosongle.github.io/>
+站点首页：`/`
 
 ## 评测方法（四份报告一致）
 
@@ -15,7 +15,7 @@
 
 ### 1. Inkling-2-Mini SQ-15
 
-<https://baosongle.github.io/reports/inkling-sq15-hfe.html>
+<reports/inkling-sq15-hfe.html>
 
 | 指标 | 修正后 | 原始判定 |
 |---|---|---|
@@ -28,7 +28,7 @@
 
 ### 2. Inkling-2-Mini SQ-10
 
-<https://baosongle.github.io/reports/inkling-sq10-hfe.html>
+<reports/inkling-sq10-hfe.html>
 
 | 指标 | 修正后 | 原始判定 |
 |---|---|---|
@@ -41,7 +41,7 @@
 
 ### 3. Qwen-3.8-Flash-Next Swift-IQ2-XS
 
-<https://baosongle.github.io/reports/qwen-3.8-flash-next-swift-iq2-xs-hfe.html>
+<reports/qwen-3.8-flash-next-swift-iq2-xs-hfe.html>
 
 | 指标 | 修正后 | 原始判定 |
 |---|---|---|
@@ -54,7 +54,7 @@
 
 ### 4. GLM-5.3-Flash
 
-<https://baosongle.github.io/reports/glm53flash-hfe.html>
+<reports/glm53flash-hfe.html>
 
 | 指标 | 修正后 | 原始判定 |
 |---|---|---|
@@ -114,5 +114,5 @@ python -m http.server 8000
 
 ## 发布方式
 
-仓库为 GitHub Pages 用户站（`baosongle.github.io`），`main` 分支根目录即发布根目录：
+仓库为 GitHub Pages 用户站，`main` 分支根目录即发布根目录：
 提交并推送到 `main` 后，GitHub 会自动更新站点（通常 1 分钟内生效）。
