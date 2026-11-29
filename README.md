@@ -41,7 +41,7 @@
 
 ### 3. Qwen-3.8-Flash-Next Swift-IQ2-XS
 
-<https://baosongle.github.io/reports/swift-iq2-xs-hfe.html>
+<https://baosongle.github.io/reports/qwen-3.8-flash-next-swift-iq2-xs-hfe.html>
 
 | 指标 | 修正后 | 原始判定 |
 |---|---|---|
@@ -76,7 +76,7 @@
 └── reports/
     ├── inkling-sq15-hfe.html
     ├── inkling-sq10-hfe.html
-    └── swift-iq2-xs-hfe.html
+    └── qwen-3.8-flash-next-swift-iq2-xs-hfe.html
 ```
 
 ## 与前沿模型的对比
