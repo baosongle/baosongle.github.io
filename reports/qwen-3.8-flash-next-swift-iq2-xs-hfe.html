@@ -242,7 +242,7 @@ tr.mine td.m{color:var(--g5)}
   输出解析也照搬官方规则：<b>取响应第一段，若以小写 <code>yes</code> 开头记 1，否则记 0</b>；空答案直接记 0 且不调用判分模型。
   此外另存了一份“可疑零分”清单（形态上是肯定但不符合严格格式）用于审计——本次为
   <b>0 条（0.00%）</b>。</p>
-  <p>由于判分模型同样可能出错，全部 9 条判定又交给另一厂商的模型逐条复核，
+  <p>由于判分模型同样可能出错，全部 665 条判定又交给另一厂商的模型逐条复核，
   共发现 <b>9 条错误</b>（全部为漏判），并已据此修正本报告的全部成绩；
   审核方法、混淆矩阵与修正明细见 <b>附录 A</b>。</p>
 
@@ -296,16 +296,17 @@ tr.mine td.m{color:var(--g5)}
   <div class="caption"><b>图 1.</b> family pass@4（能力上限）与 family pass<sup>4</sup>（可靠性下限）的差距。
   斜线区域即 85.59% 的可靠性缺口：模型“能解”，但“不保证每次都对”。</div>
 
-  <p>这个 85.6 个百分点的缺口在 HFE 的语境下意义明确：<b>把同一道题问 6 次，模型有 6 次里至少对 1 次的把握接近 100%，
-  但 4 次全对的把握只有 14.4%。</b>对单次调用就要求正确结果的场景，实际可用性更接近低速率的 pass@1，而不是接近满分的 pass@4。</p>
+  <p>这个 85.6 个百分点的缺口在 HFE 的语境下意义明确：
+  <b>按题计，同一道题多问几次几乎总能解出一次（84.8% 的题至少答对过一次）；但按族计，四道题每次都答对的概率只有 14.4%。</b>
+  对单次调用就要求正确结果的场景，实际可用性更接近低速率的 pass@1，而不是接近满分的族级 pass@4。</p>
 
   <h3>2.2 与采样规模的关系</h3>
   <table>
     <thead><tr><th>口径</th><th class="n">数值</th><th>读法</th></tr></thead>
     <tbody>
       <tr><td>单次正确率 pass@1</td><td class="n">66.32%</td><td>随机取一次采样的期望正确率</td></tr>
-      <tr><td>同题 4 次全对 pass<sup>4</sup></td><td class="n">14.39%</td><td>要求稳定复现时的可靠度</td></tr>
-      <tr><td>同题至少 1 次正确 pass@4</td><td class="n">99.98%</td><td>允许多次重试时的可用度</td></tr>
+      <tr><td>族级 pass<sup>4</sup>（四题每次都对）</td><td class="n">14.39%</td><td>要求稳定复现时的可靠度</td></tr>
+      <tr><td>族级 pass@4（四题都至少答对一次）</td><td class="n">99.98%</td><td>允许多次重试时的可用度</td></tr>
     </tbody>
   </table>
   <div class="caption"><b>表 3.</b> 同一批数据在三种口径下的表现。三者落差越大，说明模型越依赖“多试几次”才能稳定。</div>
@@ -470,15 +471,15 @@ tr.mine td.m{color:var(--g5)}
   <h3>8.1 复现方式</h3>
   <p class="small">评测工具为本仓库的 <code>hfe-benchmark</code>。每批单独运行，最后合并重算：</p>
   <pre class="code">hfe-benchmark run --model-base-url http://127.0.0.1:47831/v1 --model swift-iq2_xs --categories "…" --categories "…"
-hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-full-public"</pre>
-  <p class="small">五批的划分与每批 family 数记录在汇总目录的 <code>run_manifest.json</code> 中；每批的原始回答与判定保存在各自目录的
-  <code>state/draws.jsonl</code> 与 <code>draws.csv</code> 中。</p>
+hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "swift-iq2-xs-full-public"</pre>
+  <p class="small">本次为<b>单批全量运行</b>，全部 28 个题族一次跑完，因此不存在分批清单；原始回答与判定保存在 <code>state/draws.jsonl</code> 与 <code>draws.csv</code> 中。</p>
 
   <h3>8.2 数据完整性</h3>
   <ul class="small">
     <li>112 道题、28 个题族、20 个能力子类、65 张图片全部校验通过，数据版本 <code>bb4a46328a6cfeb5…</code>；</li>
-    <li>实际完成 <b>665 / 672</b> 次采样；6 次为请求失败
-      （<code>Task 254</code> 的一张 10 MB 图片触发服务端请求体大小限制），0 次输出被截断；</li>
+    <li>实际完成 <b>666 / 672</b> 次采样（其中 <b>665</b> 次形成有效判定）；
+      6 次为请求失败（<code>Task 254</code> 的一张 10 MB 图片触发服务端请求体大小限制），
+      0 次输出被截断；</li>
     <li>未评分 7 次、Judge 调用失败 7 次。</li>
   </ul>
 
@@ -517,8 +518,7 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
     <li><b>能力上限已在前沿区间。</b>family pass@4 = 99.98%，与 18 个前沿模型的 98.5–100% 处于同一档，
     说明「至少解出一次」这一层没有代差。</li>
     <li><b>单次正确率处于快速档。</b>pass@1 = 66.32%，在 21 个模型中排第 21。</li>
-    <li><b>可靠性明显落后。</b>family pass<sup>4</sup> = 14.39%，排第 21 位
-    ；
+    <li><b>可靠性明显落后。</b>family pass<sup>4</sup> = 14.39%，排第 21 位，为 21 个模型中的末位（前一名 Gemini 3.5 Flash-Lite）；
     Gap 达 85.6 pp，属「能解但解不稳」区间。</li>
   </ul>
 
@@ -535,7 +535,7 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
 <section class="page compact">
   <h2><span class="no">A</span>判分质量审核</h2>
 
-  <p class="small">判分模型只是另一个 LLM，本身会出错。我们把<b>全部 9 条</b>判定交给另一厂商的模型（<b>opencode-go/kimi-k3.1-pro (variant=low)</b>）复核，
+  <p class="small">判分模型只是另一个 LLM，本身会出错。我们把<b>全部 665 条</b>判定交给另一厂商的模型（<b>opencode-go/kimi-k3.1-pro (variant=low)</b>）复核，
   并且对<b>能形式化的题目（约束校验、序列提取、句数/标点计数）改用脚本判定</b>，其余再由模型独立重判。
   两条路径都不参考原判定，最后人工裁定争议项。</p>
 
@@ -543,13 +543,13 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
   <table>
     <thead><tr><th></th><th class="n">应为「对」</th><th class="n">应为「错」</th><th class="n">合计</th></tr></thead>
     <tbody>
-      <tr><td>原判给了 1</td><td class="n">434</td><td class="n">0</td><td class="n">434</td></tr>
+      <tr><td>原判给了 1</td><td class="n">433</td><td class="n">1</td><td class="n">434</td></tr>
       <tr><td>原判给了 0</td><td class="n">8</td><td class="n">223</td><td class="n">231</td></tr>
       <tr><td><b>合计</b></td><td class="n"><b>441</b></td><td class="n"><b>224</b></td><td class="n"><b>665</b></td></tr>
     </tbody>
   </table>
-  <div class="caption"><b>表 12.</b> 原判精确率 100%——被判为「对」的 434 条没有一条被推翻；
-  召回率 98.41%，即 8 条正确答案曾被漏判。误差方向单一：只会低估，不会高估。</div>
+  <div class="caption"><b>表 12.</b> 原判精确率 99.77%
+  （被判为「对」的 434 条中有 1 条被推翻）；召回率 98.41%，即 8 条正确答案曾被漏判。</div>
 
   <h3>A.2 全部 9 条改判</h3>
   <table>
@@ -558,7 +558,7 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-
   </table>
   <div class="caption"><b>表 13.</b> 改判按题族归并。<b>0→1</b> 表示原判过严（答对被判错），<b>1→0</b> 表示原判过松。</div>
 
-  <h3>A.3 典型例子：Task 33</h3><p class="small">该题族有 <b>4</b> 条采样被判错后改判为正确。题目：<br/>参考答案：<code></code></p><table><thead><tr><th>模型答案</th><th class="n">原判 → 新判</th></tr></thead><tbody><tr><td class="small"></td><td class="n">0 → 1</td></tr><tr><td class="small"></td><td class="n">0 → 1</td></tr><tr><td class="small"></td><td class="n">0 → 1</td></tr><tr><td class="small"></td><td class="n">0 → 1</td></tr></tbody></table>
+  <h3>A.3 典型例子：Task 33</h3><p class="small">该题族有 <b>4</b> 条采样被判错后改判为正确，下表全部列出。题目：Write a sentence where no two consecutive words start with the same letter.<br/>参考答案：<code>Any grammatically correct sentence where no two adjacent words share a starting letter. Ex: &quot;The big cat ran over funny hills today.&quot;</code></p><table><thead><tr><th>模型答案</th><th class="n">原判 → 新判</th></tr></thead><tbody><tr><td class="small">The quick brown fox jumps over lazy dog.</td><td class="n">0 → 1</td></tr><tr><td class="small">The quick brown fox jumps over lazy dog.</td><td class="n">0 → 1</td></tr><tr><td class="small">Nightmarish mansion awakens ghosts that devour visitors nightly.</td><td class="n">0 → 1</td></tr><tr><td class="small">Ghost haunts mansion.</td><td class="n">0 → 1</td></tr></tbody></table>
 
   <h3>A.4 修正前后</h3>
   <table>
