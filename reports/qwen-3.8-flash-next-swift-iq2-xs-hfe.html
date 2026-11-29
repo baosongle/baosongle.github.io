@@ -556,7 +556,8 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "swift
     <thead><tr><th>题族</th><th>能力子类</th><th class="n">条数</th><th class="n">原判 → 新判</th></tr></thead>
     <tbody><tr><td>Task 33</td><td class="small">Constraint Satisfaction</td><td class="n">4</td><td class="n">0 → 1</td></tr><tr><td>Task 336</td><td class="small">Commonsense and Physical Reasoning</td><td class="n">1</td><td class="n">0 → 1</td></tr><tr><td>Task 371</td><td class="small">Sequence Manipulation</td><td class="n">1</td><td class="n">1 → 0</td></tr><tr><td>Task 371</td><td class="small">Sequence Manipulation</td><td class="n">1</td><td class="n">0 → 1</td></tr><tr><td>Task 450</td><td class="small">Arrows, pointers, or indicators</td><td class="n">1</td><td class="n">0 → 1</td></tr><tr><td>Task 466</td><td class="small">Constraint Satisfaction</td><td class="n">1</td><td class="n">0 → 1</td></tr></tbody>
   </table>
-  <div class="caption"><b>表 13.</b> 改判按题族归并。<b>0→1</b> 表示原判过严（答对被判错），<b>1→0</b> 表示原判过松。</div>
+  <div class="caption"><b>表 13.</b> 改判按题族与方向归并。<b>0→1</b> 表示原判过严（答对被判错），<b>1→0</b> 表示原判过松；
+  同一题族若两个方向都有改判，会分两行列出。</div>
 
   <h3>A.3 典型例子：Task 33</h3><p class="small">该题族有 <b>4</b> 条采样被判错后改判为正确，下表全部列出。题目：Write a sentence where no two consecutive words start with the same letter.<br/>参考答案：<code>Any grammatically correct sentence where no two adjacent words share a starting letter. Ex: &quot;The big cat ran over funny hills today.&quot;</code></p><table><thead><tr><th>模型答案</th><th class="n">原判 → 新判</th></tr></thead><tbody><tr><td class="small">The quick brown fox jumps over lazy dog.</td><td class="n">0 → 1</td></tr><tr><td class="small">The quick brown fox jumps over lazy dog.</td><td class="n">0 → 1</td></tr><tr><td class="small">Nightmarish mansion awakens ghosts that devour visitors nightly.</td><td class="n">0 → 1</td></tr><tr><td class="small">Ghost haunts mansion.</td><td class="n">0 → 1</td></tr></tbody></table>
 

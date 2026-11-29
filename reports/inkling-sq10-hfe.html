@@ -556,7 +556,8 @@ hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq10-
     <thead><tr><th>题族</th><th>能力子类</th><th class="n">条数</th><th class="n">原判 → 新判</th></tr></thead>
     <tbody><tr><td>Task 33</td><td class="small">Constraint Satisfaction</td><td class="n">4</td><td class="n">0 → 1</td></tr><tr><td>Task 371</td><td class="small">Sequence Manipulation</td><td class="n">2</td><td class="n">0 → 1</td></tr><tr><td>Task 225</td><td class="small">Pragmatic Reasoning</td><td class="n">1</td><td class="n">0 → 1</td></tr><tr><td>Task 466</td><td class="small">Constraint Satisfaction</td><td class="n">1</td><td class="n">1 → 0</td></tr></tbody>
   </table>
-  <div class="caption"><b>表 13.</b> 改判按题族归并。<b>0→1</b> 表示原判过严（答对被判错），<b>1→0</b> 表示原判过松。</div>
+  <div class="caption"><b>表 13.</b> 改判按题族与方向归并。<b>0→1</b> 表示原判过严（答对被判错），<b>1→0</b> 表示原判过松；
+  同一题族若两个方向都有改判，会分两行列出。</div>
 
   <h3>A.3 典型例子：Task 33</h3><p class="small">该题族有 <b>4</b> 条采样被判错后改判为正确，下表全部列出。题目：Write a one-sentence summary of a scary movie where no two consecutive words share the exact same first letter.<br/>参考答案：<code>Trapped inside an isolated winter hotel, a madman violently chases his terrified family.</code></p><table><thead><tr><th>模型答案</th><th class="n">原判 → 新判</th></tr></thead><tbody><tr><td class="small">A whispered knife wakes inside the empty hall beyond the frozen porch.</td><td class="n">0 → 1</td></tr><tr><td class="small">A haunted attic swallows a lonely courier beneath velvet-black storms.</td><td class="n">0 → 1</td></tr><tr><td class="small">A narrow corridor glows with cold teal mist.</td><td class="n">0 → 1</td></tr><tr><td class="small">As fog buries the crumbling manor, a restless bell rings behind its frosted gate, unnervin</td><td class="n">0 → 1</td></tr></tbody></table>
 
