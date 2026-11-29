@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inkling-2-Mini SQ-15 · HFE Public Split 技术报告</title>
+<title>Qwen-3.8-Flash-Next Swift-IQ2-XS · HFE Public Split 技术报告</title>
 <style>
 @page{size:A4;margin:0}
 :root{
@@ -216,7 +216,7 @@ tr.mine td.m{color:var(--g5)}
   <h3>1.1 被测对象与环境</h3>
   <table>
     <tbody>
-      <tr><td style="width:32mm">模型</td><td><b>Inkling-2-Mini SQ-15</b>（服务端 id：<code>inkling-2-mini-sq-15</code>）</td></tr>
+      <tr><td style="width:32mm">模型</td><td><b>Qwen-3.8-Flash-Next Swift-IQ2-XS</b>（服务端 id：<code>swift-iq2_xs</code>）</td></tr>
       <tr><td>推理软件</td><td>Strata 桌面版 v0.2.22，引擎版本 0.1.69</td></tr>
       <tr><td>上下文窗口</td><td>32K</td></tr>
       <tr><td>服务地址</td><td><code>http://127.0.0.1:47831/v1</code>（OpenAI 兼容接口，本机无鉴权）</td></tr>
@@ -497,7 +497,7 @@ tr.mine td.m{color:var(--g5)}
 
   <h3>8.1 复现方式</h3>
   <p class="small">评测工具为本仓库的 <code>hfe-benchmark</code>。每批单独运行，最后合并重算：</p>
-  <pre class="code">hfe-benchmark run --model-base-url http://127.0.0.1:47831/v1 --model inkling-2-mini-sq-15 --categories "…" --categories "…"
+  <pre class="code">hfe-benchmark run --model-base-url http://127.0.0.1:47831/v1 --model swift-iq2_xs --categories "…" --categories "…"
 hfe-benchmark aggregate results/&lt;b1&gt; results/&lt;b2&gt; … --label "sq15-full-public"</pre>
   <p class="small">五批的划分与每批 family 数记录在汇总目录的 <code>run_manifest.json</code> 中；每批的原始回答与判定保存在各自目录的
   <code>state/draws.jsonl</code> 与 <code>draws.csv</code> 中。</p>
